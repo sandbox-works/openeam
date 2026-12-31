@@ -1,0 +1,57 @@
+OpenEAM {{.version}} – Enterprise Architecture Management
+System: {{.system}}{{if .unchecked}} (auf diesem System noch nicht geprüft){{end}}
+
+OpenEAM läuft auf Ihrem Rechner. Es braucht keine Installation und keine
+Administratorrechte. Ihre Daten bleiben in dem Ordner "data" neben dem
+Programm; das Programm baut keine Verbindungen ins Internet auf.
+
+
+STARTEN
+
+{{if eq .os "windows" -}}
+1. Das ZIP-Archiv zuerst entpacken (Rechtsklick, "Alle extrahieren"), zum
+   Beispiel in einen Ordner unter "Dokumente". Nicht aus dem geöffneten
+   Archiv heraus starten.
+2. Im entpackten Ordner {{.program}} doppelt anklicken.
+3. Meldet Windows "Der Computer wurde durch Windows geschützt": auf "Weitere
+   Informationen" und dann auf "Trotzdem ausführen" klicken. Die Meldung
+   kommt, weil das Programm nicht signiert ist.
+{{- else if eq .os "darwin" -}}
+1. Das Archiv entpacken (Doppelklick) und den Ordner an einen festen Platz
+   legen, zum Beispiel unter "Dokumente".
+2. {{.program}} doppelt anklicken. macOS blockiert das Programm
+   beim ersten Mal, weil es nicht signiert ist. Die Meldung schließen, das
+   Programm nicht in den Papierkorb legen.
+3. Systemeinstellungen öffnen, "Datenschutz und Sicherheit", nach unten
+   scrollen und "Dennoch öffnen" anklicken, dann bestätigen. Danach
+   öffnet sich das Programm im Terminal.
+{{- else -}}
+1. Das Archiv entpacken, zum Beispiel im Dateimanager oder mit
+   tar -xzf <Archiv>.
+2. Ein Terminal im entpackten Ordner öffnen.
+3. Eingeben: ./{{.program}}
+{{- end}}
+4. Im Fenster des Programms steht beim ersten Start ein Einrichtungscode, zum
+   Beispiel "Einrichtungscode für den ersten Verwalter: 4821-7730".
+5. Im Browser http://127.0.0.1:8080 öffnen. Den Code eingeben, einen
+   Benutzernamen und ein Passwort mit mindestens 12 Zeichen wählen.
+
+Das Fenster des Programms offen lassen, solange Sie arbeiten. Beenden mit
+Strg+C in diesem Fenster{{if eq .os "darwin"}} (Taste Control, nicht Command){{end}}.
+
+
+ERSTE SCHRITTE MIT NORDWIND
+
+Im Browser oben auf "Import" klicken, die Datei
+nordwind/nordwind-beispieldaten.xlsx wählen, "Vorschau für alle" und dann
+"Alle übernehmen". Danach zeigt "Landkarte" 41 Elemente der erfundenen Firma
+Nordwind Maschinenbau GmbH.
+
+Eigene Daten: Auf derselben Seite gibt es Importvorlagen für Excel.
+
+
+MEHR
+
+Anleitung:  https://github.com/sandbox-works/openeam/blob/main/docs/anleitung.md
+Lizenz:     Apache License 2.0 (LICENSE, NOTICE); Software anderer Urheber
+            in THIRD-PARTY-NOTICES.md

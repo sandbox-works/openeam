@@ -1,0 +1,168 @@
+args=[] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-addr" "127.0.0.1:9000"] env=[]
+  addr="127.0.0.1:9000" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:9000 (Option)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["--addr" "127.0.0.1:9000"] env=[]
+  addr="127.0.0.1:9000" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:9000 (Option)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-addr=127.0.0.1:9000"] env=[]
+  addr="127.0.0.1:9000" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:9000 (Option)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["--addr=127.0.0.1:9000"] env=[]
+  addr="127.0.0.1:9000" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:9000 (Option)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-addr="] env=[]
+  addr="" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr – (Option)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-addr" ""] env=[]
+  addr="" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr – (Option)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-addr" "a:1" "-addr" "b:2"] env=[]
+  addr="b:2" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr b:2 (Option)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-addr" "-data"] env=[]
+  addr="-data" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr -data (Option)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-addr"] env=[]
+  refused (2)
+args=["-data" "x/openeam.db"] env=[]
+  addr="127.0.0.1:8080" data="x/openeam.db" given=true cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data x/openeam.db (Option)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-data=x/openeam.db"] env=[]
+  addr="127.0.0.1:8080" data="x/openeam.db" given=true cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data x/openeam.db (Option)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-data="] env=[]
+  addr="127.0.0.1:8080" data="" given=true cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Option)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-data" "x/openeam.db" "x/tenants/000002.db"] env=[]
+  refused (2)
+args=["-tls-cert" "c.pem" "-tls-key" "k.pem"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="c.pem" key="k.pem" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert c.pem (Option)" "-tls-key k.pem (Option)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["--tls-cert=c.pem" "--tls-key=k.pem"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="c.pem" key="k.pem" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert c.pem (Option)" "-tls-key k.pem (Option)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-behind-proxy" "127.0.0.1"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="127.0.0.1" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy 127.0.0.1 (Option)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-backup-keep" "7"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=7 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 7 (Option)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-backup-keep=3650"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=3650 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 3650 (Option)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-backup-keep" "0"] env=[]
+  refused (2)
+args=["-backup-keep" "abc"] env=[]
+  refused (2)
+args=["-backup-keep="] env=[]
+  refused (2)
+args=["-log-format" "json"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="json" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format json (Option)" "-multi-tenant false (Vorgabe)"]
+args=["-log-format" "xml"] env=[]
+  refused (2)
+args=["-multi-tenant"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=true reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant true (Option)"]
+args=["--multi-tenant"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=true reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant true (Option)"]
+args=["-multi-tenant=true"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=true reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant true (Option)"]
+args=["-multi-tenant=false"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Option)"]
+args=["-multi-tenant=1"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=true reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant true (Option)"]
+args=["-multi-tenant=F"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Option)"]
+args=["-multi-tenant=ja"] env=[]
+  refused (2)
+args=["-multi-tenant="] env=[]
+  refused (2)
+args=["-multi-tenant" "true"] env=[]
+  refused (2)
+args=["-multi-tenant" "data/tenants/000002.db"] env=[]
+  refused (2)
+args=["-backup"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=true health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-backup=false"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-backup=TRUE"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=true health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-backup" "-data" "x/openeam.db"] env=[]
+  addr="127.0.0.1:8080" data="x/openeam.db" given=true cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=true health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data x/openeam.db (Option)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-restore" "s.db"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="s.db" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-restore="] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-version"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=true backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["--version=t"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=true backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-health"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=true tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-reset-password" "max"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="max" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-unlock" "max"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="max" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-multi-tenant" "-tenant-list"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=true reset="" unlock="" restore="" version=false backup=false health=false tlist=true tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant true (Option)"]
+args=["-tenant-list"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=true tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-multi-tenant" "-tenant-create" "Vertrieb"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=true reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="Vertrieb" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant true (Option)"]
+args=["-multi-tenant" "-tenant-create" "Vertrieb" "-template" "t.db"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=true reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="Vertrieb" template="t.db" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant true (Option)"]
+args=["-multi-tenant" "-tenant-member" "1" "-user" "max" "-role" "architect"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=true reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="1" user="max" role="architect" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant true (Option)"]
+args=["-multi-tenant" "-tenant-member" "1" "-user" "max"] env=[]
+  refused by tenant check (2)
+args=["-multi-tenant" "-tenant-member" "1" "-user" "max" "-role" "none"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=true reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="1" user="max" role="none" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant true (Option)"]
+args=["-user" "max"] env=[]
+  refused by tenant check (2)
+args=["-template" "t.db"] env=[]
+  refused by tenant check (2)
+args=["-multi-tenant" "-tenant-list" "-tenant-create" "X"] env=[]
+  refused, jobs together (2)
+args=["-backup" "-restore" "x.db"] env=[]
+  refused, jobs together (2)
+args=["-backup" "-unlock" "max"] env=[]
+  refused, jobs together (2)
+args=["-backup" "-version"] env=[]
+  refused, jobs together (2)
+args=["-reset-password" "max" "-unlock" "max"] env=[]
+  refused, jobs together (2)
+args=["-version" "-health"] env=[]
+  refused, jobs together (2)
+args=["-multi-tenant" "-tenant-list" "-health"] env=[]
+  refused, jobs together (2)
+args=["--"] env=[]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["-addr" "127.0.0.1:9000" "--"] env=[]
+  addr="127.0.0.1:9000" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:9000 (Option)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=["--" "-addr" "x"] env=[]
+  refused (2)
+args=["-"] env=[]
+  refused (2)
+args=["-version" "extra"] env=[]
+  refused (2)
+args=["openeam.db" "-version"] env=[]
+  refused (2)
+args=["-h"] env=[]
+  help (0)
+args=["-help"] env=[]
+  help (0)
+args=["--help"] env=[]
+  help (0)
+args=["-h=1"] env=[]
+  help (0)
+args=["-version" "-h"] env=[]
+  help (0)
+args=["-multi-tanant"] env=[]
+  refused (2)
+args=["-Data" "x.db"] env=[]
+  refused (2)
+args=["---addr" "x"] env=[]
+  refused (2)
+args=["-=x"] env=[]
+  refused (2)
+args=[] env=["EA_ADDR=127.0.0.1:9001" "EA_DATA=e/openeam.db" "EA_MULTI_TENANT=true"]
+  addr="127.0.0.1:9001" data="e/openeam.db" given=true cert="" key="" proxy="" keep=14 log="text" mt=true reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:9001 (EA_ADDR)" "-data e/openeam.db (EA_DATA)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant true (EA_MULTI_TENANT)"]
+args=["-addr" "127.0.0.1:9002"] env=["EA_ADDR=127.0.0.1:9001"]
+  addr="127.0.0.1:9002" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:9002 (Option)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]
+args=[] env=["EA_MULTI_TENANT=ja"]
+  refused (2)
+args=[] env=["EA_MULTI_TENANT="]
+  refused (2)
+args=[] env=["EA_BACKUP_KEEP=30" "EA_LOG_FORMAT=json" "EA_BEHIND_PROXY=127.0.0.1"]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="127.0.0.1" keep=30 log="json" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy 127.0.0.1 (EA_BEHIND_PROXY)" "-backup-keep 30 (EA_BACKUP_KEEP)" "-log-format json (EA_LOG_FORMAT)" "-multi-tenant false (Vorgabe)"]
+args=[] env=["EA_DATEN=x"]
+  refused (2)
+args=[] env=["EA_STORE=json"]
+  refused (2)
+args=[] env=["PATH=/bin" "LANG=en_GB.UTF-8"]
+  addr="127.0.0.1:8080" data="" given=false cert="" key="" proxy="" keep=14 log="text" mt=false reset="" unlock="" restore="" version=false backup=false health=false tlist=false tcreate="" template="" tmember="" user="" role="" sources=["-addr 127.0.0.1:8080 (Vorgabe)" "-data – (Vorgabe)" "-tls-cert – (Vorgabe)" "-tls-key – (Vorgabe)" "-behind-proxy – (Vorgabe)" "-backup-keep 14 (Vorgabe)" "-log-format text (Vorgabe)" "-multi-tenant false (Vorgabe)"]

@@ -1,0 +1,9 @@
+# Caddy in front of OpenEAM (deploy/compose.yaml).
+# Caddy shares the network of the program, so 127.0.0.1 is the program.
+# It gets the certificate for {$DOMAIN} itself (Let's Encrypt; the name must
+# point to this computer and ports 80 and 443 must be reachable). With
+# DOMAIN=localhost it uses its own local certificate (browser warning).
+# Caddy sends X-Forwarded-For and X-Forwarded-Proto, which -behind-proxy needs.
+{$DOMAIN} {
+	reverse_proxy 127.0.0.1:8080
+}

@@ -1,0 +1,10 @@
+﻿Kennung;Name;Version;Betriebssystem und Version
+A-001;ProFab ERP;8.3;
+A-002;SalesPilot CRM;2026.3;
+A-003;ShopWerk Webshop;6.5.8;
+A-004;FertigPlus MES;4.1;
+A-005;FinBook Buchhaltung;12.0;
+A-006;DocuFlow DMS;3.7;
+I-001;DB01 Datenbankserver;;Debian 12
+I-002;APP01 Anwendungsserver;;Windows Server 2019
+I-004;FS01 Dateiserver;;Windows Server 2022

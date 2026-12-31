@@ -1,0 +1,10 @@
+﻿ID;Name;Version;Operating system and version
+A-001;ProFab ERP;8.3;
+A-002;SalesPilot CRM;2026.3;
+A-003;ShopWerk Webshop;6.5.8;
+A-004;FertigPlus MES;4.1;
+A-005;FinBook Accounting;12.0;
+A-006;DocuFlow DMS;3.7;
+I-001;DB01 database server;;Debian 12
+I-002;APP01 application server;;Windows Server 2019
+I-004;FS01 file server;;Windows Server 2022

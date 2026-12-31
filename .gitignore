@@ -1,0 +1,28 @@
+# Eigene Daten gehören nicht ins Repository: der Datenordner data/, eigene
+# Kopien davon (daten*/), jede Datenbank samt WAL- und SHM-Datei.
+# Testdaten unter testdata/ (xlsx, csv) bleiben erlaubt.
+/data/
+/daten*/
+*.db
+*.db-wal
+*.db-shm
+*.db.lock
+*.db.restore
+
+# Build-Ergebnisse
+/dist/
+/openeam
+/openeam.exe
+
+# Zertifikate und private Schlüssel (zum Beispiel vom HTTPS-Test)
+*.key
+*.crt
+*.pem
+*.p12
+*.pfx
+
+# Umgebungsdateien mit möglichen Geheimnissen
+.env
+
+# Wegwerfdateien zum Untersuchen (zz_*_test.go und ähnliche)
+zz_*

@@ -1,0 +1,6 @@
+User name,Display name,Tenant,Role
+lena.berg,Lena Berg,1,Architect
+tom.krause,Tom Krause,1,Reader
+tom.krause,,Group South,Maintainer
+mira.otto,Mira Otto,2,
+jan.vogt,Jan Vogt,Group North,Administrator

@@ -1,0 +1,25 @@
+# Only what the build needs goes into the image build: an allow list,
+# so that data folders (data/), databases, backups, keys and
+# certificates can never end up in an image.
+*
+!go.mod
+!go.sum
+!*.go
+!internal/
+!lang/
+!web/
+!THIRD-PARTY-NOTICES.md
+!LICENSE
+!NOTICE
+
+# also never below the allowed folders
+**/*_test.go
+**/*.db
+**/*.db-*
+**/*.db.lock
+**/*.db.restore
+**/*.key
+**/*.crt
+**/*.pem
+**/zz_*
+internal/testkit/

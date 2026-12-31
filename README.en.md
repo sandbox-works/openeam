@@ -1,0 +1,147 @@
+# OpenEAM – Enterprise Architecture Management
+
+[Deutsche Fassung](README.md)
+
+OpenEAM is a lean tool for the enterprise architecture of small and medium-sized companies. It shows which goals a company has, which capabilities it needs for them and which applications, IT systems and devices are behind them, as a map with their relationships. On top of that come planned initiatives with their roadmap, a target state on a reference date and a gap analysis. The data comes from Excel and CSV lists and can be maintained in the user interface. OpenEAM runs on your own computer or with HTTPS on the network, always with sign-in.
+
+## What makes OpenEAM different
+
+- **Small and quick to start:** one program file, no installation, no administrator rights. The user interface runs in the browser.
+- **Your data stays local:** everything is in one database file next to the program. OpenEAM opens no connections to the outside: no usage statistics, no search for updates, no fonts or scripts from other servers. It also runs without internet.
+- **Start with the lists you have:** import from Excel and CSV, with import templates and a preview before every import.
+- **German and English:** user interface, templates and user guide.
+
+## Download
+
+Ready-made programs are on the [Releases](https://github.com/sandbox-works/openeam/releases) page, one archive per computer:
+
+| Computer | Archive ends with | Checked |
+|---|---|---|
+| Windows | `windows-amd64.zip` | building and starting |
+| Mac with Apple chip | `darwin-arm64.zip` | not yet |
+| Mac with Intel processor | `darwin-amd64.zip` | not yet |
+| Linux | `linux-amd64.tar.gz` | yes |
+| Linux with ARM processor | `linux-arm64.tar.gz` | not yet |
+
+Each archive contains the program, short start instructions (`README.txt`, `LIESMICH.txt`), the sample data in the folder `nordwind` and the licence texts. To see whether an archive arrived unchanged, compare it with the file `SHA256SUMS` ([how to do it](docs/en/user-guide/getting-started.md#downloading-the-program)). If you prefer to build it yourself: [Building and testing](#building-and-testing).
+
+## Starting
+
+1. Extract the archive into a folder of its own and start the program in it: on Windows and macOS with a double-click, on Linux in a terminal with `./openeam-linux-amd64`. Windows and macOS show a warning the first time because the program is not signed; what to do then is described for each system in [Getting started](docs/en/user-guide/getting-started.md#1-starting-the-program).
+2. The program window shows `… OpenEAM … läuft auf http://127.0.0.1:8080 …` (‘is running at’; the messages in this window are always in German) and at the first start a setup code, for example `Einrichtungscode für den ersten Verwalter: 4821-7730`.
+3. Open `http://127.0.0.1:8080` in the browser and, on the page ‘Set up the first administrator’, enter the code, a user name and a password with at least 12 characters.
+4. To stop the program, press Ctrl+C in the program window.
+
+Started like this, OpenEAM can only be reached from your own computer. The data is in `data/openeam.db` next to the program file.
+
+## Getting started with Nordwind
+
+The sample data of the fictitious company Nordwind Maschinenbau GmbH is included: in the archive as `nordwind/nordwind-beispieldaten.en.xlsx`, in this repository under `testdata/`. [Getting started](docs/en/user-guide/getting-started.md) takes you in about 15 minutes through:
+
+1. starting the program and setting up the first administrator,
+2. importing the sample data (41 elements, 69 relationships),
+3. looking at the map,
+4. changing an element,
+5. looking at an initiative in the roadmap and opening its target state.
+
+## Your own data
+
+The ‘Import’ page offers two import templates for Excel: a simple one for applications only and one for the whole inventory. Fill it in, upload it, look at the preview, import it. Existing lists work without a template as well; you then assign the columns once. It is best to start with a copy of the program in a new, empty folder, so that your own data and Nordwind do not mix. More: [Maintaining and importing data](docs/en/user-guide/maintaining-and-importing-data.md).
+
+## Alone, in a team or with several landscapes
+
+- **Single mode** (default): one landscape, on your own computer or for several people with their own accounts and roles.
+- **In a team:** on the network only with HTTPS, with your own certificate or behind a web server ([Sharing with colleagues on the network](docs/en/user-guide/operation.md#sharing-with-colleagues-on-the-network)). For Docker, `Dockerfile` and `deploy/compose.yaml` with Caddy as the web server are included ([Running in a container](docs/en/user-guide/operation.md#running-in-a-container)); there is no ready-made image to download.
+- **Multi-tenant mode:** several strictly separate landscapes in one installation, switched on with `-multi-tenant` ([Multi-tenant mode](docs/en/user-guide/multi-tenant-mode.md)).
+
+## Concepts in brief
+
+- **Layers:** The map arranges everything in five layers: strategy (goals), capabilities, applications, IT systems and hardware.
+- **Elements and relationships:** Every entry is an element with an ID, for example `A-001` for an application. Relationships connect elements, for example ‘runs on’ or ‘supports’.
+- **Lifecycle:** Every element is Planned, Active, Phasing out or Retired.
+- **Initiatives and roadmap:** An initiative is a planned change with a start and an end; it can bring in, change, replace or retire elements. The roadmap shows the initiatives on a time axis, the target state shows the landscape afterwards.
+- **Gaps:** The gap analysis reports what is missing or risky, for example an application without a relationship or a support that ends soon.
+
+More, with a short glossary: [Concepts](docs/en/user-guide/concepts.md).
+
+## Start options
+
+`-h` shows common calls and all options in groups, `-help-all` the same in detail with examples. Every setting can also be set as an environment variable; the option goes first. An unknown variable starting with `EA_` stops the start.
+
+| Option | Environment variable | Default | Purpose |
+|---|---|---|---|
+| `-addr` | `EA_ADDR` | `127.0.0.1:8080` | address |
+| `-data` | `EA_DATA` | `data/openeam.db` next to the program | database file |
+| `-tls-cert`, `-tls-key` | `EA_TLS_CERT`, `EA_TLS_KEY` | – | your own HTTPS |
+| `-behind-proxy` | `EA_BEHIND_PROXY` | – | behind a web server |
+| `-backup-keep` | `EA_BACKUP_KEEP` | `14` | automatic (daily) backups that are kept; the program never deletes backups made by hand or before a migration |
+| `-log-format` | `EA_LOG_FORMAT` | `text` | operations log as `text` or `json` (one line per event with an event name, see ‘Operations log’ under [Sharing with colleagues on the network](docs/en/user-guide/operation.md#sharing-with-colleagues-on-the-network)) |
+| `-multi-tenant` | `EA_MULTI_TENANT` | `false` | multi-tenant mode: several separate landscapes in one installation (see [Multi-tenant mode](docs/en/user-guide/multi-tenant-mode.md#several-tenants-in-one-installation-multi-tenant-mode)) |
+| `-reset-password <name>` | – | – | emergency option: new initial password |
+| `-unlock <name>` | – | – | emergency option: lift locks |
+| `-backup` | – | – | backup to `data/backups/`, also while the program is running |
+| `-restore <file>` | – | – | check and restore a backup, only while the program is stopped; the previous database is kept as `openeam-ersetzt-…` |
+| `-version` | – | – | print version and schema version |
+| `-health` | – | – | status check of the running program on its own address, exit code 0 or 1, for the container |
+| `-tenant-list` | – | – | only with `-multi-tenant`: show tenants |
+| `-tenant-create <name>` | – | – | only with `-multi-tenant`: create a tenant, with `-template <file>` as a copy of a template |
+| `-template <file>` | – | – | only with `-tenant-create`: template from the folder `templates` next to the database |
+| `-tenant-member <number>` | – | – | only with `-multi-tenant`: set a membership, with `-user <name>` and `-role <role>` (`reader`, `maintainer`, `architect`, `admin`, `none`) |
+| `-user <name>` | – | – | only with `-tenant-member`: user name |
+| `-role <role>` | – | – | only with `-tenant-member`: role in the tenant |
+| `-help-all` | – | – | detailed help (short with `-h`) |
+
+Emergency options and jobs have no environment variable; they do their job and stop the program. The running program holds the lock file `openeam.db.lock` next to the database; a second start on the same database stops. `-version` shows which version you have; what is new in each version is in [docs/versionen.md](docs/versionen.md) (German). More, also about running on the network with HTTPS, behind a web server and in a container: [Operation](docs/en/user-guide/operation.md).
+
+## Further reading
+
+User guide ([overview](docs/en/user-guide.md)):
+
+- [Getting started with Nordwind](docs/en/user-guide/getting-started.md)
+- [Concepts](docs/en/user-guide/concepts.md)
+- [Map and roadmap](docs/en/user-guide/map-and-roadmap.md): map, target state, roadmap, gap analysis, portfolio, dependencies
+- [Maintaining and importing data](docs/en/user-guide/maintaining-and-importing-data.md)
+- [Operation](docs/en/user-guide/operation.md): start options, network, container, accounts, audit log, backups
+- [Multi-tenant mode](docs/en/user-guide/multi-tenant-mode.md)
+- [API](docs/en/user-guide/api.md): service accounts, access keys, `/api/v1`
+- [Troubleshooting](docs/en/user-guide/troubleshooting.md): common problems and what does not work yet
+
+Other documents:
+
+- [docs/versionen.md](docs/versionen.md) (German): what is new in each version and what operators need to do.
+- [docs/entwicklerdokumentation.md](docs/entwicklerdokumentation.md) (German): for programmers who take over the code.
+- [docs/en/data-model.md](docs/en/data-model.md): all kinds of element, fields and relationships for reference.
+- [docs/rollenkonzept.md](docs/rollenkonzept.md) (German): roles and rights.
+
+## Building and testing
+
+Go 1.26 or newer, without a C compiler. The only third-party dependency is the SQLite driver `modernc.org/sqlite`; Go fetches it itself at the first build (versions in `go.mod`/`go.sum`). The tests run against SQLite, with `EA_STORE=json go test ./...` also against the JSON variant:
+
+```
+go vet ./... && go test ./...
+go run . -addr 127.0.0.1:8080
+```
+
+`go run ./tools/release <number>` builds the archives to download for all five targets into `dist/`, with checksums. Single program files:
+
+```
+CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o dist/openeam-windows-amd64.exe .
+CGO_ENABLED=0 GOOS=darwin  GOARCH=arm64 go build -o dist/openeam-darwin-arm64 .
+CGO_ENABLED=0 GOOS=darwin  GOARCH=amd64 go build -o dist/openeam-darwin-amd64 .
+CGO_ENABLED=0 GOOS=linux   GOARCH=amd64 go build -o dist/openeam-linux-amd64 .
+CGO_ENABLED=0 GOOS=linux   GOARCH=arm64 go build -o dist/openeam-linux-arm64 .
+```
+
+For a version with a number, add `-ldflags "-X main.version=<number>"`; without it the program shows `dev+` and the Git revision.
+
+Anyone passing on the program files or a container image passes on LICENSE, NOTICE and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) with them (section ‘Licence’ below); that file lists all included modules with their licence texts.
+
+Sample data for trying things out (all in `testdata/`): the sample company Nordwind `nordwind-beispieldaten.en.xlsx`, with `nordwind-fachbereiche.en.xlsx` (after the main file), `nordwind-stakeholder.en.xlsx` (after that) and the second source `quelle-monitoring.en.csv`; the same in German without `.en`.
+
+## Licence
+
+OpenEAM is licensed under the Apache License 2.0, full text in [LICENSE](LICENSE). Author and copyright line are in [NOTICE](NOTICE). Software of other authors that is included, with its licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Anyone passing on the program or a container image passes on LICENSE, NOTICE and THIRD-PARTY-NOTICES.md with it; the image contains all three.
+
+## Disclaimer
+
+OpenEAM is still in development and is provided without warranty. It is not meant for critical or personal data unless you have checked it yourself (operation, access control, backups, data protection). The database is not encrypted: anyone who can read the file or a backup can read all the data. Use it at your own risk; for warranty and liability, sections 7 and 8 of the Apache License 2.0 apply.

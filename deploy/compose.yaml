@@ -1,0 +1,61 @@
+# OpenEAM in a container with Caddy as web server
+# (guide: docs/anleitung/betrieb.md "Im Container betreiben").
+# Start in this folder:   DOMAIN=landkarte.example.org docker compose up -d --build
+# Setup code at the first start:   docker compose logs openeam
+# Restart or after an update: docker compose restart (both services)
+# The image is built here; there is no image in a registry.
+name: openeam
+
+services:
+  openeam:
+    build:
+      context: ..
+      args:
+        VERSION: ${VERSION:-}
+    image: openeam:local
+    restart: unless-stopped
+    read_only: true            # only /data (volume) and /tmp are writable
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      EA_ADDR: 127.0.0.1:8080        # only inside the shared network
+      EA_BEHIND_PROXY: 127.0.0.1     # Caddy connects from 127.0.0.1
+      EA_DATA: /data/openeam.db
+      EA_BACKUP_KEEP: "14"
+      EA_LOG_FORMAT: text            # or json for a log collector
+      TZ: Europe/Berlin              # names of backups, day boundaries
+    volumes:
+      - openeam-data:/data            # database, backups/, languages/
+    # Caddy uses the network of this container, so the ports are published here.
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    stop_grace_period: 10s
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    network_mode: "service:openeam"
+    # Caddy uses the network of the program container. When Compose restarts or
+    # recreates the program (docker compose restart openeam, up -d after a
+    # build), restart: true restarts Caddy as well, otherwise it keeps the old
+    # network and https:// no longer answers. An automatic restart by
+    # Docker after a crash is not covered: then docker compose restart.
+    depends_on:
+      openeam:
+        condition: service_healthy
+        restart: true
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data             # Caddy's certificates and keys
+
+volumes:
+  openeam-data:
+  caddy-data:

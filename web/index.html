@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="ui.heading.app"></title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1><span data-t="ui.heading.app"></span> <small data-t="ui.label.subtitle"></small></h1>
+  <nav>
+    <button type="button" data-view="map" class="active" data-t="ui.tab.map"></button>
+    <button type="button" data-view="roadmap" data-t="ui.tab.roadmap"></button>
+    <button type="button" data-view="gaps" data-t="ui.tab.gaps"></button>
+    <button type="button" data-view="portfolio" data-t="ui.tab.portfolio"></button>
+    <button type="button" data-view="graph" data-t="ui.tab.graph"></button>
+    <button type="button" data-view="import" data-t="ui.tab.import"></button>
+    <button type="button" data-view="users" hidden data-t="ui.tab.users"></button>
+    <button type="button" data-view="tenants" hidden data-t="ui.tab.tenants"></button>
+    <button type="button" data-view="audit" hidden data-t="ui.tab.audit"></button>
+    <button type="button" data-view="sysaudit" hidden data-t="ui.tab.system_audit"></button>
+  </nav>
+  <span id="summary" class="muted"></span>
+  <div id="me" class="me" hidden>
+    <span id="me-name"></span>
+    <span id="me-tenant" hidden></span>
+    <button type="button" id="me-switch" class="ghost" hidden data-t="ui.button.switch_tenant"></button>
+    <label class="lang-pick"><span data-t="ui.label.language"></span> <select id="me-lang"></select></label>
+    <button type="button" id="me-pw" class="ghost" data-t="ui.button.change_password"></button>
+    <button type="button" id="me-logout" class="ghost" data-t="ui.button.logout"></button>
+    <span id="me-version"></span>
+  </div>
+</header>
+<div id="tenant-stale" class="notice-warn notice-alert stale-banner" role="alert" hidden>
+  <span id="tenant-stale-text" data-t="ui.text.tenant_changed"></span>
+  <button type="button" id="tenant-reload" class="primary" data-t="ui.button.reload"></button>
+</div>
+<div id="reset-note" class="notice-warn notice-alert stale-banner" role="alert" hidden>
+  <span id="reset-note-text"></span>
+  <button type="button" id="reset-note-ok" class="primary" data-t="ui.button.reset_note_ok"></button>
+</div>
+
+<dialog id="dates-dialog" aria-labelledby="dd-title">
+  <form id="dd-form" class="auth-card" method="dialog" novalidate>
+    <h2 id="dd-title" data-t="ui.heading.dates"></h2>
+    <p id="dd-name" class="muted"></p>
+    <p id="dd-lock" class="dd-lock" hidden></p>
+    <label><span data-t="attr.start_date"></span> <input type="date" id="dd-start"></label>
+    <p id="dd-err-start_date" class="field-err" role="alert" hidden></p>
+    <label><span data-t="attr.end_date"></span> <input type="date" id="dd-end"></label>
+    <p id="dd-err-end_date" class="field-err" role="alert" hidden></p>
+    <p class="muted" data-t="ui.text.dates_dialog_note"></p>
+    <div class="actions">
+      <button type="submit" class="primary" data-t="ui.button.save"></button>
+      <button type="button" id="dd-cancel" class="ghost" data-t="ui.button.cancel"></button>
+    </div>
+    <p id="dd-msg" class="msg" role="alert"></p>
+  </form>
+</dialog>
+
+<dialog id="cons-dialog" aria-labelledby="cd-title">
+  <div class="auth-card">
+    <h2 id="cd-title" data-t="ui.heading.consequences"></h2>
+    <p id="cd-what" class="muted"></p>
+    <div id="cd-body" aria-live="polite"></div>
+    <div class="actions">
+      <button type="button" id="cd-save" class="primary" data-t="ui.button.save"></button>
+      <button type="button" id="cd-cancel" class="ghost" data-t="ui.button.cancel"></button>
+    </div>
+    <p id="cd-msg" class="msg" role="alert"></p>
+  </div>
+</dialog>
+
+<dialog id="plans-dialog" aria-labelledby="pd-title">
+  <div class="auth-card">
+    <h2 id="pd-title" data-t="ui.heading.plans"></h2>
+    <p class="muted" data-t="ui.text.plans_note"></p>
+    <div id="pd-list"></div>
+    <div class="actions" id="pd-actions">
+      <button type="button" id="pd-remember" class="primary" data-t="ui.button.remember_plan"></button>
+      <button type="button" id="pd-close" class="ghost" data-t="ui.label.close"></button>
+    </div>
+    <form id="pd-form" class="pd-form" hidden novalidate>
+      <h3 id="pd-form-title"></h3>
+      <label><span data-t="attr.name"></span> <input type="text" id="pd-name" autocomplete="off"></label>
+      <p id="pd-err-name" class="field-err" role="alert" hidden></p>
+      <label><span data-t="ui.label.key_date"></span> <input type="date" id="pd-date"></label>
+      <p id="pd-err-date" class="field-err" role="alert" hidden></p>
+      <label><span data-t="attr.description"></span> <textarea id="pd-desc" rows="3"></textarea></label>
+      <div class="actions">
+        <button type="submit" class="primary" data-t="ui.button.save"></button>
+        <button type="button" id="pd-cancel" class="ghost" data-t="ui.button.cancel"></button>
+      </div>
+    </form>
+    <p id="pd-msg" class="msg" role="alert"></p>
+  </div>
+</dialog>
+
+<dialog id="pw-dialog" aria-labelledby="pw-title">
+  <form id="pw-form" class="auth-card" method="dialog" novalidate>
+    <h2 id="pw-title" data-t="ui.heading.change_password"></h2>
+    <p id="pw-forced" class="pw-forced" hidden data-t="ui.text.password_forced"></p>
+    <input type="text" class="own-user" autocomplete="username" tabindex="-1" aria-hidden="true" readonly hidden>
+    <label><span id="pw-old-label" data-t="ui.label.password_old"></span> <input type="password" id="pw-old" autocomplete="current-password"></label>
+    <label><span data-t="ui.label.password_new"></span> <input type="password" id="pw-new" autocomplete="new-password"></label>
+    <label><span data-t="ui.label.password_new_repeat"></span> <input type="password" id="pw-new2" autocomplete="new-password"></label>
+    <p class="muted" data-t="ui.text.password_other_sessions"></p>
+    <div class="actions">
+      <button type="submit" class="primary" data-t="ui.button.change_password"></button>
+      <button type="button" id="pw-cancel" class="ghost" data-t="ui.button.cancel"></button>
+    </div>
+    <p id="pw-msg" class="msg" role="alert"></p>
+  </form>
+</dialog>
+
+<dialog id="tr-dialog" aria-labelledby="tr-title">
+  <form id="tr-form" class="auth-card" method="dialog" novalidate>
+    <h2 id="tr-title"></h2>
+    <p data-t="ui.text.tenant_reset_intro"></p>
+    <ul>
+      <li data-t="ui.text.tenant_reset_backup"></li>
+      <li data-t="ui.text.tenant_reset_members"></li>
+      <li data-t="ui.text.tenant_reset_keys"></li>
+      <li data-t="ui.text.tenant_reset_windows"></li>
+    </ul>
+    <label><span data-t="ui.label.reset_to"></span> <select id="tr-template"></select></label>
+    <input type="text" class="own-user" autocomplete="username" tabindex="-1" aria-hidden="true" readonly hidden>
+    <label><span data-t="ui.label.own_password"></span> <input type="password" id="tr-pw" autocomplete="current-password"></label>
+    <div class="actions">
+      <button type="submit" class="primary danger" data-t="ui.button.tenant_reset_run"></button>
+      <button type="button" id="tr-cancel" class="ghost" data-t="ui.button.cancel"></button>
+    </div>
+    <p id="tr-msg" class="msg" role="alert"></p>
+  </form>
+</dialog>
+
+<dialog id="ta-dialog" aria-labelledby="ta-title">
+  <form id="ta-form" class="auth-card" method="dialog" novalidate>
+    <h2 id="ta-title"></h2>
+    <p id="ta-intro"></p>
+    <ul id="ta-points"></ul>
+    <p id="ta-check" role="status" hidden></p>
+    <label id="ta-name-wrap" hidden><span id="ta-name-label"></span> <input type="text" id="ta-name" autocomplete="off" spellcheck="false"></label>
+    <input type="text" class="own-user" autocomplete="username" tabindex="-1" aria-hidden="true" readonly hidden>
+    <label><span data-t="ui.label.own_password"></span> <input type="password" id="ta-pw" autocomplete="current-password"></label>
+    <div class="actions">
+      <button type="submit" class="primary danger"></button>
+      <button type="button" id="ta-cancel" class="ghost" data-t="ui.button.cancel"></button>
+    </div>
+    <p id="ta-msg" class="msg" role="alert"></p>
+  </form>
+</dialog>
+
+<dialog id="rb-dialog" aria-labelledby="rb-title">
+  <form id="rb-form" class="auth-card" method="dialog" novalidate>
+    <h2 id="rb-title"></h2>
+    <p id="rb-intro"></p>
+    <input type="text" class="own-user" autocomplete="username" tabindex="-1" aria-hidden="true" readonly hidden>
+    <label><span data-t="ui.label.own_password"></span> <input type="password" id="rb-pw" autocomplete="current-password"></label>
+    <div class="actions">
+      <button type="submit" class="primary danger" data-t="ui.button.restore"></button>
+      <button type="button" id="rb-cancel" class="ghost" data-t="ui.button.cancel"></button>
+    </div>
+    <p id="rb-msg" class="msg" role="alert"></p>
+  </form>
+</dialog>
+
+<dialog id="rs-dialog" aria-labelledby="rs-title">
+  <form id="rs-form" class="auth-card" method="dialog" novalidate>
+    <h2 id="rs-title" data-t="ui.heading.new_start_password"></h2>
+    <p id="rs-intro"></p>
+    <ul id="rs-tenants"></ul>
+    <p class="muted" data-t="ui.text.reset_confirm_note"></p>
+    <input type="text" class="own-user" autocomplete="username" tabindex="-1" aria-hidden="true" readonly hidden>
+    <label><span data-t="ui.label.own_password"></span> <input type="password" id="rs-pw" autocomplete="current-password"></label>
+    <div class="actions">
+      <button type="submit" class="primary" data-t="ui.button.new_start_password"></button>
+      <button type="button" id="rs-cancel" class="ghost" data-t="ui.button.cancel"></button>
+    </div>
+    <p id="rs-msg" class="msg" role="alert"></p>
+  </form>
+</dialog>
+
+<section id="auth" hidden>
+  <form id="auth-login" class="card auth-card" hidden novalidate>
+    <h2 data-t="ui.heading.login"></h2>
+    <label><span data-t="ui.label.username"></span> <input type="text" id="auth-user" name="username" autocomplete="username" required></label>
+    <label><span data-t="ui.label.password"></span> <input type="password" id="auth-pw" name="password" autocomplete="current-password" required></label>
+    <div class="actions">
+      <button type="submit" class="primary" data-t="ui.button.login"></button>
+    </div>
+    <p id="auth-login-msg" class="msg" role="alert"></p>
+  </form>
+  <form id="auth-setup" class="card auth-card" hidden novalidate>
+    <h2 data-t="ui.heading.setup"></h2>
+    <p class="muted" data-t="ui.text.setup_intro"></p>
+    <label><span data-t="ui.label.setup_code"></span> <input type="text" id="setup-code" autocomplete="off" inputmode="numeric" placeholder="1234-5678" required></label>
+    <label><span data-t="ui.label.username"></span> <input type="text" id="setup-user" autocomplete="username" required></label>
+    <label><span data-t="ui.label.display_name"></span> <input type="text" id="setup-name" autocomplete="name" data-t-placeholder="ui.placeholder.display_name"></label>
+    <label><span data-t="ui.label.password_min"></span> <input type="password" id="setup-pw" autocomplete="new-password" required></label>
+    <label><span data-t="ui.label.password_repeat"></span> <input type="password" id="setup-pw2" autocomplete="new-password" required></label>
+    <div class="actions">
+      <button type="submit" class="primary" data-t="ui.button.setup"></button>
+    </div>
+    <p id="auth-setup-msg" class="msg" role="alert"></p>
+  </form>
+  <div id="auth-tenant" class="card auth-card" hidden>
+    <h2 data-t="ui.heading.choose_tenant"></h2>
+    <p id="tenant-intro" class="muted"></p>
+    <div id="tenant-list" class="tenant-list"></div>
+    <p id="auth-tenant-msg" class="msg" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="tenant-accounts" class="ghost" hidden data-t="ui.button.manage_accounts"></button>
+      <button type="button" id="tenant-logout" class="ghost" data-t="ui.button.logout"></button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="view-map">
+    <div class="toolbar">
+      <button type="button" id="f-new" class="primary" data-t="ui.button.new_element"></button>
+      <label><span data-t="ui.label.view"></span>
+        <select id="f-mode">
+          <option value="current" data-t="ui.option.mode_current"></option>
+          <option value="target" data-t="ui.option.mode_target"></option>
+          <option value="compare" data-t="ui.option.mode_compare"></option>
+        </select>
+      </label>
+      <label id="f-from-wrap" hidden><span data-t="ui.label.compare_from"></span> <select id="f-from"></select></label>
+      <label id="f-date-wrap" hidden><span data-t="ui.label.key_date"></span> <input type="date" id="f-date"></label>
+      <label id="f-pick-wrap" hidden><span data-t="ui.label.target_after"></span> <select id="f-pick"></select></label>
+      <button type="button" id="f-plans" class="ghost" hidden data-t="ui.button.plans"></button>
+      <p id="f-next" class="next-change"></p>
+      <label class="chk" id="f-only-wrap" hidden><input type="checkbox" id="f-only"> <span data-t="ui.label.only_changes"></span></label>
+      <label><span data-t="ui.label.color_by"></span>
+        <select id="f-color">
+          <option value="lifecycle" data-t="attr.lifecycle_status"></option>
+          <option value="crit" data-t="attr.criticality"></option>
+          <option value="maturity" data-t="attr.maturity"></option>
+          <option value="support" data-t="ui.option.color_support"></option>
+          <option value="areas" data-t="type.business_unit"></option>
+          <option value="portfolio" data-t="attr.portfolio_decision"></option>
+        </select>
+      </label>
+      <label><span data-t="attr.responsible"></span>
+        <select id="f-resp"><option value="" data-t="ui.option.all"></option></select>
+      </label>
+      <label class="chk mine-filter" id="f-mine-wrap" hidden><input type="checkbox" id="f-mine"> <span id="f-mine-text" data-t="ui.label.only_mine"></span></label>
+      <span id="f-area-wrap" class="area-filter" hidden>
+        <label><span data-t="ui.label.business_unit"></span> <select id="f-area"><option value="" data-t="ui.option.all"></option></select></label>
+        <label class="chk"><input type="checkbox" id="f-area-sub" checked> <span data-t="ui.label.with_sub_units"></span></label>
+        <button type="button" id="f-area-open" class="ghost" hidden data-t-title="ui.hint.area_open" data-t="ui.button.area_open"></button>
+      </span>
+      <details class="lc">
+        <summary data-t="ui.label.lifecycle"></summary>
+        <div id="f-lc"></div>
+      </details>
+      <label class="chk"><input type="checkbox" id="f-lines" checked> <span data-t="ui.label.relation_lines"></span></label>
+      <label><span data-t="ui.label.show_initiative"></span>
+        <select id="f-proj"><option value="" data-t="ui.option.none"></option></select>
+      </label>
+      <label><span data-t="ui.label.support_lead"></span> <input type="number" id="f-lead" min="1" max="60" value="12"></label>
+      <button type="button" id="f-reset" class="ghost" data-t="ui.button.reset"></button>
+    </div>
+    <div id="legend" class="legend" data-t-aria-label="ui.label.legend"></div>
+    <div id="pic-note" class="pic-note" hidden></div>
+    <p id="f-mine-more" class="mine-more" hidden></p>
+    <div id="mapwrap">
+      <div id="map"></div>
+      <svg id="links" aria-hidden="true">
+        <defs><marker id="arr" class="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <g id="links-g"></g>
+      </svg>
+    </div>
+    <p id="empty" class="empty" hidden data-t="ui.text.empty_data"></p>
+  </section>
+
+  <section id="view-roadmap" hidden>
+    <div class="toolbar rm-toolbar">
+      <label><span data-t="ui.label.search"></span> <input type="search" id="r-q" autocomplete="off" data-t-placeholder="ui.placeholder.initiative_search"></label>
+      <span class="muted" data-t="ui.label.status_filter"></span>
+      <span id="r-status"></span>
+      <label><span data-t="attr.responsible"></span>
+        <select id="r-resp"><option value="" data-t="ui.option.all"></option></select>
+      </label>
+      <label><span data-t="ui.label.goal"></span>
+        <select id="r-goal"><option value="" data-t="ui.option.all"></option></select>
+      </label>
+      <label><span data-t="attr.adm_phase"></span>
+        <select id="r-adm"><option value="" data-t="ui.option.all"></option></select>
+      </label>
+      <span class="rm-period">
+        <label><span data-t="ui.label.period_from"></span> <input type="date" id="r-from" autocomplete="off"></label>
+        <label><span data-t="ui.label.period_to"></span> <input type="date" id="r-to" autocomplete="off"></label>
+      </span>
+      <label><span data-t="ui.label.group_by"></span>
+        <select id="r-group">
+          <option value="" data-t="ui.option.no_grouping"></option>
+          <option value="by_goal" data-t="ui.label.goal"></option>
+          <option value="by_status" data-t="attr.status"></option>
+          <option value="by_resp" data-t="attr.responsible"></option>
+          <option value="by_phase" data-t="attr.adm_phase"></option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" id="r-plans"> <span data-t="ui.label.show_plans"></span></label>
+      <button type="button" id="r-new" class="primary" data-t="ui.button.new_initiative"></button>
+      <span id="r-count" class="muted rm-count" role="status"></span>
+    </div>
+    <div id="rm-undo" class="rm-undo" role="status" aria-live="polite" hidden></div>
+    <div id="roadmap"></div>
+    <p id="r-empty" class="empty" hidden data-t="ui.text.empty_roadmap"></p>
+  </section>
+
+  <section id="view-gaps" hidden>
+    <div class="toolbar">
+      <label><span data-t="ui.label.support_lead"></span> <input type="number" id="g-lead" min="1" max="60" value="12"></label>
+      <label class="chk mine-filter" id="g-mine-wrap" hidden><input type="checkbox" id="g-mine"> <span data-t="ui.label.only_mine"></span></label>
+      <span id="g-info" class="muted g-info"></span>
+    </div>
+    <div id="g-summary" class="g-summary"></div>
+    <div id="gaps" class="gaps"></div>
+    <p id="g-empty" class="empty" hidden data-t="ui.text.empty_data"></p>
+  </section>
+
+  <section id="view-portfolio" hidden>
+    <div class="toolbar">
+      <label><span data-t="ui.label.view"></span>
+        <select id="pm-mode">
+          <option value="current" data-t="ui.option.mode_current"></option>
+          <option value="target" data-t="ui.option.mode_target"></option>
+        </select>
+      </label>
+      <label id="pm-date-wrap" hidden><span data-t="ui.label.key_date"></span> <input type="date" id="pm-date"></label>
+      <label id="pm-pick-wrap" hidden><span data-t="ui.label.target_after"></span> <select id="pm-pick"></select></label>
+      <button type="button" id="pm-plans" class="ghost" hidden data-t="ui.button.plans"></button>
+      <p id="pm-next" class="next-change"></p>
+      <label><span data-t="ui.label.pf_show"></span>
+        <select id="pm-show">
+          <option value="" data-t="ui.option.pf_all"></option>
+          <option value="unrated" data-t="ui.option.pf_unrated"></option>
+          <option value="undecided" data-t="ui.option.pf_undecided"></option>
+          <option value="hints" data-t="ui.option.pf_hints"></option>
+          <option value="gaps" data-t="ui.option.pf_gaps"></option>
+        </select>
+      </label>
+      <label><span data-t="attr.responsible"></span> <select id="pm-resp"><option value="" data-t="ui.option.all"></option></select></label>
+      <label class="chk mine-filter" id="pm-mine-wrap" hidden><input type="checkbox" id="pm-mine"> <span data-t="ui.label.only_mine"></span></label>
+      <span id="pm-area-wrap" class="area-filter" hidden>
+        <label><span data-t="ui.label.business_unit"></span> <select id="pm-area"><option value="" data-t="ui.option.all"></option></select></label>
+        <label class="chk"><input type="checkbox" id="pm-area-sub" checked> <span data-t="ui.label.with_sub_units"></span></label>
+      </span>
+      <details class="lc">
+        <summary data-t="ui.label.lifecycle"></summary>
+        <div id="pm-lc"></div>
+      </details>
+      <label><span data-t="ui.label.support_lead"></span> <input type="number" id="pm-lead" min="1" max="60" value="12"></label>
+      <span id="pm-count" class="muted g-info" role="status"></span>
+    </div>
+    <div id="pm-legend" class="legend" data-t-aria-label="ui.label.legend"></div>
+    <div id="pm-matrix" class="pm-matrix"></div>
+    <p id="pm-unrated" class="pm-unrated"></p>
+    <div id="pm-list" class="card table-wrap"></div>
+    <p id="pm-empty" class="empty" hidden></p>
+  </section>
+
+  <section id="view-graph" hidden>
+    <div class="toolbar">
+      <div id="gr-start" class="gr-start"></div>
+      <fieldset class="seg">
+        <legend data-t="ui.label.question"></legend>
+        <label><input type="radio" name="gr-dir" value="up" checked> <span data-t="ui.option.graph_up"></span></label>
+        <label><input type="radio" name="gr-dir" value="down"> <span data-t="ui.option.graph_down"></span></label>
+      </fieldset>
+      <label><span data-t="ui.label.depth"></span> <input type="number" id="gr-depth" min="1" max="10" value="3"></label>
+      <label><span data-t="ui.label.view"></span>
+        <select id="gr-mode">
+          <option value="current" data-t="ui.option.mode_current"></option>
+          <option value="target" data-t="ui.option.mode_target"></option>
+        </select>
+      </label>
+      <label id="gr-date-wrap" hidden><span data-t="ui.label.key_date"></span> <input type="date" id="gr-date"></label>
+      <label id="gr-pick-wrap" hidden><span data-t="ui.label.target_after"></span> <select id="gr-pick"></select></label>
+      <button type="button" id="gr-plans" class="ghost" hidden data-t="ui.button.plans"></button>
+      <p id="gr-next" class="next-change"></p>
+      <label><span data-t="ui.label.color_by"></span>
+        <select id="gr-color">
+          <option value="lifecycle" data-t="attr.lifecycle_status"></option>
+          <option value="crit" data-t="attr.criticality"></option>
+          <option value="maturity" data-t="attr.maturity"></option>
+          <option value="support" data-t="ui.option.color_support"></option>
+          <option value="areas" data-t="type.business_unit"></option>
+          <option value="portfolio" data-t="attr.portfolio_decision"></option>
+        </select>
+      </label>
+      <label><span data-t="attr.responsible"></span> <select id="gr-resp"><option value="" data-t="ui.option.all"></option></select></label>
+      <span id="gr-area-wrap" class="area-filter" hidden>
+        <label><span data-t="ui.label.business_unit"></span> <select id="gr-area"><option value="" data-t="ui.option.all"></option></select></label>
+        <label class="chk"><input type="checkbox" id="gr-area-sub" checked> <span data-t="ui.label.with_sub_units"></span></label>
+      </span>
+      <details class="lc">
+        <summary data-t="ui.label.lifecycle"></summary>
+        <div id="gr-lc"></div>
+      </details>
+    </div>
+    <div id="gr-legend" class="legend" data-t-aria-label="ui.label.legend"></div>
+    <div id="gr-summary" class="gr-summary" aria-live="polite"></div>
+    <div id="gr-wrap">
+      <div id="graph"></div>
+      <svg id="gr-links" aria-hidden="true">
+        <defs><marker id="gr-arr" class="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <g id="gr-links-g"></g>
+      </svg>
+    </div>
+    <p id="gr-empty" class="empty" hidden></p>
+    <p class="muted gr-rule" data-t="ui.text.graph_rule"></p>
+  </section>
+
+  <section id="view-import" hidden>
+    <div class="card" id="im-templates">
+      <h2 data-t="ui.heading.templates"></h2>
+      <p class="muted" data-t="ui.text.templates_intro"></p>
+      <div class="actions">
+        <a class="button" id="im-tpl-simple" href="/api/templates?level=simple" download data-t="ui.button.template_simple"></a>
+        <a class="button" id="im-tpl-standard" href="/api/templates?level=standard" download data-t="ui.button.template_standard"></a>
+      </div>
+    </div>
+
+    <div class="card" id="im-export">
+      <h2 data-t="ui.heading.export"></h2>
+      <p class="muted" data-t="ui.text.export_intro"></p>
+      <div class="actions">
+        <button type="button" id="im-export-btn" data-t="ui.button.export"></button>
+        <span id="im-export-msg" class="msg" role="status"></span>
+      </div>
+    </div>
+
+    <div class="card" id="im-step1">
+      <h2 data-t="ui.heading.import_step1"></h2>
+      <input type="file" id="im-file" accept=".xlsx,.xlsm,.csv,.txt">
+      <p id="im-file-info" class="muted"></p>
+      <div id="im-sheet-wrap" hidden>
+        <label><span data-t="ui.label.sheet"></span> <select id="im-sheet"></select></label>
+        <div id="im-sample" class="table-wrap"></div>
+      </div>
+    </div>
+
+    <div class="card" id="im-batch" hidden>
+      <h2 data-t="ui.heading.import_batch"></h2>
+      <p class="muted" data-t="ui.text.import_batch_intro"></p>
+      <div id="im-batch-table" class="table-wrap"></div>
+      <div class="grid">
+        <label><span data-t="ui.label.source_name"></span> <input type="text" id="im-bsource"></label>
+        <label><span data-t="ui.label.priority_range"></span> <input type="number" id="im-bprio" min="1" max="100" value="50"></label>
+      </div>
+      <p id="im-bprio-hint" class="muted" hidden></p>
+      <p><label class="chk"><input type="checkbox" id="im-batomic"> <span data-t="ui.label.atomic"></span></label></p>
+      <div class="actions">
+        <button type="button" id="im-bpreview" data-t="ui.button.preview_all"></button>
+        <button type="button" id="im-bcommit" disabled data-t="ui.button.commit_all"></button>
+        <span id="im-bmsg" class="msg"></span>
+      </div>
+      <div id="im-bresult"></div>
+    </div>
+
+    <div class="card" id="im-step2" hidden>
+      <h2 data-t="ui.heading.import_step2"></h2>
+      <div class="grid">
+        <label><span data-t="ui.label.import_target"></span>
+          <select id="im-target"></select>
+        </label>
+        <label id="im-key-wrap"><span data-t="ui.label.key_column"></span>
+          <select id="im-key"></select>
+        </label>
+        <label><span data-t="ui.label.source_name"></span>
+          <input type="text" id="im-source">
+        </label>
+        <label><span data-t="ui.label.priority_range"></span>
+          <input type="number" id="im-prio" min="1" max="100" value="50">
+        </label>
+      </div>
+      <p id="im-prio-hint" class="muted" hidden></p>
+      <p><label class="chk"><input type="checkbox" id="im-atomic"> <span data-t="ui.label.atomic"></span></label></p>
+      <p class="muted" data-t="ui.text.conflict_rule"></p>
+      <h3 data-t="ui.heading.mapping"></h3>
+      <div id="im-mapping" class="table-wrap"></div>
+      <div class="actions">
+        <button type="button" id="im-preview" data-t="ui.button.preview"></button>
+        <span id="im-msg" class="msg"></span>
+      </div>
+    </div>
+
+    <div class="card" id="im-step3" hidden>
+      <h2 data-t="ui.heading.import_step3"></h2>
+      <div id="im-result"></div>
+      <div class="actions">
+        <button type="button" id="im-commit" disabled data-t="ui.button.commit"></button>
+        <span id="im-msg2" class="msg"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-t="ui.heading.sources"></h2>
+      <p class="muted"><span data-t="ui.text.sources_intro"></span> <span id="src-prio-text" data-t="ui.text.sources_manual_editable"></span></p>
+      <div id="src-table" class="table-wrap"></div>
+      <div class="actions" id="src-actions">
+        <label class="inline"><span data-t="ui.label.manual_priority"></span> <input type="number" id="src-manual" min="1" max="100" value="90"></label>
+        <button type="button" id="src-save" data-t="ui.button.save"></button>
+        <span id="src-msg" class="msg" role="status"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-t="ui.heading.import_log"></h2>
+      <div id="im-log" class="table-wrap"></div>
+      <p class="muted" id="im-datafile-p"><span data-t="ui.text.data_file"></span> <code id="im-datafile"></code></p>
+      <div class="actions" id="im-admin-actions">
+        <button type="button" id="im-backup" data-t="ui.button.backup"></button>
+        <button type="button" id="im-reset" class="danger" data-t="ui.button.reset_data"></button>
+        <span id="im-backup-msg" class="msg" role="status"></span>
+      </div>
+    </div>
+  </section>
+  <section id="view-tenants" hidden>
+    <div class="subtabs" role="tablist" data-t-aria-label="ui.label.tenant_pages">
+      <button type="button" role="tab" data-sub="list" data-t="ui.tab.tenant_list"></button>
+      <button type="button" role="tab" data-sub="bulk" data-t="ui.tab.tenant_bulk"></button>
+      <button type="button" role="tab" data-sub="templates" data-t="ui.tab.tenant_templates"></button>
+      <button type="button" role="tab" data-sub="export" data-t="ui.tab.tenant_export"></button>
+    </div>
+    <div class="card" data-subview="list">
+      <h2 data-t="ui.heading.tenants"></h2>
+      <p class="muted" data-t="ui.text.tenants_intro"></p>
+      <div id="tn-table" class="table-wrap"></div>
+      <p id="tn-msg" class="msg" role="status"></p>
+      <h3 data-t="ui.heading.create_tenant"></h3>
+      <div class="grid">
+        <label><span data-t="ui.label.tenant_name"></span> <input type="text" id="tn-name" autocomplete="off" maxlength="80"></label>
+        <label id="tn-template-wrap"><span data-t="ui.label.template"></span> <select id="tn-template"></select></label>
+      </div>
+      <div class="actions">
+        <button type="button" id="tn-create" data-t="ui.button.create_tenant"></button>
+        <span id="tn-create-msg" class="msg" role="status"></span>
+      </div>
+    </div>
+    <div class="card" id="tm-card" data-subview="list" hidden>
+      <h2 id="tm-title"></h2>
+      <p class="muted" data-t="ui.text.members_intro"></p>
+      <div id="tm-table" class="table-wrap"></div>
+      <p id="tm-archived" class="muted" data-t="ui.text.members_archived" hidden></p>
+      <div id="tm-add-area">
+        <h3 data-t="ui.heading.add_member"></h3>
+        <div class="grid">
+          <label><span data-t="ui.label.username"></span> <input type="text" id="tm-user" autocomplete="off"></label>
+          <label><span data-t="ui.label.role_in_tenant"></span> <select id="tm-role"></select></label>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="tm-add" data-t="ui.button.add"></button>
+        <button type="button" id="tm-close" class="ghost" data-t="ui.button.close_members"></button>
+      </div>
+      <p id="tm-msg" class="msg" role="status"></p>
+    </div>
+    <div class="card" id="tb-card" data-subview="list" hidden>
+      <h2 id="tb-title"></h2>
+      <p class="muted" data-t="ui.text.tenant_backups_intro"></p>
+      <p id="tb-archived" class="muted" data-t="ui.text.backups_archived" hidden></p>
+      <div id="tb-table" class="table-wrap"></div>
+      <div class="actions">
+        <button type="button" id="tb-close" class="ghost" data-t="ui.button.close_backups"></button>
+      </div>
+      <p id="tb-msg" class="msg" role="status"></p>
+    </div>
+    <div class="card" data-subview="export">
+      <h2 data-t="ui.heading.export_all"></h2>
+      <p class="muted" data-t="ui.text.export_all_intro"></p>
+      <div class="actions">
+        <button type="button" id="ex-all" data-t="ui.button.export_all"></button>
+        <span id="ex-all-note" class="msg" role="status"></span>
+      </div>
+      <div id="ex-all-result" role="status"></div>
+    </div>
+    <div class="card" data-subview="templates">
+      <h2 data-t="ui.heading.tenant_templates"></h2>
+      <p class="muted" data-t="ui.text.tenant_templates_intro"></p>
+      <div id="tp-table" class="table-wrap"></div>
+      <p id="tp-msg" class="msg" role="status"></p>
+      <h3 data-t="ui.heading.make_template"></h3>
+      <p class="muted" data-t="ui.text.make_template_note"></p>
+      <p id="tp-none" class="muted" data-t="ui.text.make_template_none" hidden></p>
+      <div class="grid" id="tp-form">
+        <label><span data-t="ui.label.template_source"></span> <select id="tp-tenant"></select></label>
+        <label><span data-t="ui.label.template_name"></span> <input type="text" id="tp-name" autocomplete="off" maxlength="40" data-t-placeholder="ui.placeholder.template_name"></label>
+      </div>
+      <div class="actions" id="tp-actions">
+        <button type="button" id="tp-make" data-t="ui.button.make_template"></button>
+        <span id="tp-make-msg" class="msg" role="status"></span>
+      </div>
+    </div>
+    <div class="card" data-subview="bulk">
+      <h2 data-t="ui.heading.bulk_accounts"></h2>
+      <p class="muted" data-t="ui.text.bulk_intro"></p>
+      <p class="muted" data-t="ui.text.bulk_columns"></p>
+      <div class="grid">
+        <label><span data-t="ui.label.bulk_file"></span> <input type="file" id="bk-file" accept=".csv,.txt,text/csv"></label>
+      </div>
+      <p><label class="chk"><input type="checkbox" id="bk-all" checked> <span data-t="ui.label.bulk_all_or_nothing"></span></label></p>
+      <div class="actions">
+        <button type="button" id="bk-preview" data-t="ui.button.preview"></button>
+      </div>
+      <p id="bk-msg" class="msg" role="status"></p>
+      <div id="bk-plan" hidden>
+        <p id="bk-summary"></p>
+        <div id="bk-table" class="table-wrap"></div>
+        <p class="muted" data-t="ui.text.bulk_confirm_note"></p>
+        <div class="grid">
+          <input type="text" class="own-user" autocomplete="username" tabindex="-1" aria-hidden="true" readonly hidden>
+          <label><span data-t="ui.label.own_password"></span> <input type="password" id="bk-pw" autocomplete="current-password"></label>
+        </div>
+        <div class="actions">
+          <button type="button" id="bk-run" class="primary" data-t="ui.button.bulk_run"></button>
+          <span id="bk-run-note" class="msg"></span>
+        </div>
+      </div>
+      <div id="bk-result" class="pw-once pw-list" role="status" hidden></div>
+    </div>
+  </section>
+  <section id="view-users" hidden>
+    <div class="card">
+      <h2 data-t="ui.heading.create_account"></h2>
+      <p class="muted" data-t="ui.text.create_account_intro"></p>
+      <div class="grid">
+        <label><span data-t="ui.label.username"></span> <input type="text" id="us-name" autocomplete="off"></label>
+        <label><span data-t="ui.label.display_name"></span> <input type="text" id="us-display" autocomplete="off" data-t-placeholder="ui.placeholder.display_name"></label>
+        <label><span data-t="ui.label.role"></span>
+          <select id="us-role">
+            <option value="reader" data-t="role.label.reader"></option>
+            <option value="maintainer" data-t="role.label.maintainer"></option>
+            <option value="architect" data-t="role.label.architect"></option>
+            <option value="admin" data-t="role.label.admin"></option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" id="us-create" data-t="ui.button.create"></button>
+        <span id="us-create-msg" class="msg" role="status"></span>
+      </div>
+    </div>
+    <p id="us-pw" class="pw-once" role="status" hidden></p>
+    <div class="card">
+      <h2 data-t="ui.heading.accounts"></h2>
+      <p class="muted" id="us-intro" data-t="ui.text.accounts_intro"></p>
+      <div id="us-table" class="table-wrap"></div>
+      <p id="us-msg" class="msg" role="status"></p>
+    </div>
+    <div class="card" id="sk-new">
+      <h2 data-t="ui.heading.service_accounts_tokens"></h2>
+      <p class="muted" data-t="ui.text.service_accounts_intro"></p>
+      <div id="sk-noprio" class="notice-warn notice-alert" role="status" hidden></div>
+      <p id="sk-expiring" class="notice-warn" role="status" hidden></p>
+      <h3 data-t="ui.heading.create_service_account"></h3>
+      <div class="grid">
+        <label><span data-t="ui.label.name"></span> <input type="text" id="sk-acc-name" autocomplete="off" data-t-placeholder="ui.placeholder.service_account_name"></label>
+        <label><span data-t="ui.label.display_name"></span> <input type="text" id="sk-acc-display" autocomplete="off" data-t-placeholder="ui.placeholder.service_account_display"></label>
+      </div>
+      <div class="actions">
+        <button type="button" id="sk-acc-create" data-t="ui.button.create_service_account"></button>
+        <span id="sk-acc-msg" class="msg" role="status"></span>
+      </div>
+      <h3 data-t="ui.heading.create_token"></h3>
+      <p class="muted" data-t="ui.text.create_token_intro"></p>
+      <div class="grid">
+        <label id="sk-tenant-wrap" hidden><span data-t="ui.label.tenant"></span> <select id="sk-tenant"></select></label>
+        <label><span data-t="ui.label.service_account"></span> <select id="sk-owner"></select></label>
+        <label><span data-t="ui.label.token_label"></span> <input type="text" id="sk-label" autocomplete="off" data-t-placeholder="ui.placeholder.token_label"></label>
+        <label><span data-t="ui.label.role"></span>
+          <select id="sk-role">
+            <option value="read" data-t="ui.option.token_read"></option>
+            <option value="deliver" data-t="ui.option.token_deliver"></option>
+          </select>
+        </label>
+        <label><span data-t="ui.label.expires"></span> <input type="date" id="sk-expires"></label>
+        <label class="sk-deliver"><span data-t="ui.label.source"></span> <input type="text" id="sk-source" list="sk-sources" autocomplete="off" data-t-placeholder="ui.placeholder.source"></label>
+        <label class="sk-deliver" id="sk-prio-wrap"><span data-t="ui.label.new_source_priority"></span> <input type="number" id="sk-prio" min="1" max="100" value="50"></label>
+      </div>
+      <datalist id="sk-sources"></datalist>
+      <fieldset class="sk-deliver sk-types">
+        <legend data-t="ui.label.token_types"></legend>
+        <div id="sk-types"></div>
+      </fieldset>
+      <div class="actions">
+        <button type="button" id="sk-create" data-t="ui.button.create_token"></button>
+        <span id="sk-create-msg" class="msg" role="status"></span>
+      </div>
+    </div>
+    <p id="sk-key" class="pw-once" role="status" hidden></p>
+    <div class="card">
+      <h2 data-t="ui.heading.service_accounts"></h2>
+      <p class="muted" data-t="ui.text.service_accounts_lock"></p>
+      <div id="sk-accounts" class="table-wrap"></div>
+    </div>
+    <div class="card">
+      <h2 data-t="ui.heading.tokens"></h2>
+      <p class="muted" data-t="ui.text.tokens_intro"></p>
+      <div id="sk-tokens" class="table-wrap"></div>
+      <p id="sk-msg" class="msg" role="status"></p>
+    </div>
+  </section>
+  <section id="view-audit" hidden>
+    <div class="card">
+      <h2 data-t="ui.heading.audit"></h2>
+      <p class="muted" data-t="ui.text.audit_intro"></p>
+      <div class="grid au-filter">
+        <label><span data-t="ui.label.from"></span> <input type="date" id="au-from"></label>
+        <label><span data-t="ui.label.to"></span> <input type="date" id="au-to"></label>
+        <label><span data-t="ui.label.account"></span> <select id="au-user"><option value="" data-t="ui.option.all_accounts"></option></select></label>
+        <label><span data-t="ui.label.action"></span> <select id="au-action"><option value="" data-t="ui.option.all_actions"></option></select></label>
+      </div>
+      <div class="actions">
+        <button type="button" id="au-reset" class="ghost" data-t="ui.button.reset_filter"></button>
+      </div>
+      <p id="au-msg" class="msg" role="status"></p>
+      <div id="au-table" class="table-wrap"></div>
+      <div class="actions au-pager">
+        <button type="button" id="au-prev" class="ghost" data-t="ui.button.newer"></button>
+        <span id="au-info" class="muted"></span>
+        <button type="button" id="au-next" class="ghost" data-t="ui.button.older"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-sysaudit" hidden>
+    <div class="card">
+      <h2 data-t="ui.heading.system_audit"></h2>
+      <p class="muted" data-t="ui.text.system_audit_intro"></p>
+      <div class="grid au-filter">
+        <label><span data-t="ui.label.from"></span> <input type="date" id="sa-from"></label>
+        <label><span data-t="ui.label.to"></span> <input type="date" id="sa-to"></label>
+        <label><span data-t="ui.label.account"></span> <select id="sa-user"><option value="" data-t="ui.option.all_accounts"></option></select></label>
+        <label><span data-t="ui.label.action"></span> <select id="sa-action"><option value="" data-t="ui.option.all_actions"></option></select></label>
+      </div>
+      <div class="actions">
+        <button type="button" id="sa-reset" class="ghost" data-t="ui.button.reset_filter"></button>
+      </div>
+      <p id="sa-msg" class="msg" role="status"></p>
+      <div id="sa-table" class="table-wrap"></div>
+      <div class="actions au-pager">
+        <button type="button" id="sa-prev" class="ghost" data-t="ui.button.newer"></button>
+        <span id="sa-info" class="muted"></span>
+        <button type="button" id="sa-next" class="ghost" data-t="ui.button.older"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside id="panel" hidden data-t-aria-label="ui.label.details"></aside>
+<script src="app.js"></script>
+</body>
+</html>

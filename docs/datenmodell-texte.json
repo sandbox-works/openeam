@@ -1,0 +1,728 @@
+{
+  "_comment": "Descriptions for docs/datenmodell.md and docs/en/data-model.md (not shipped with the program). Keys, display names, data types, choice values and relation combinations come from the model (internal/model/model.go) and the language files; only the sentences below are written by hand. TestDataModelDoc (datamodel_doc_test.go) checks that every type, field, relation type, relation attribute and derived detail has an entry and that both pages match; rewrite them with: go test -run TestDataModelDoc . -args -write-datamodel The labels guide_rel_* are the fixed texts of the generated relationship overview in docs/anleitung.md and docs/en/user-guide.md (TestGuideRelationTable, guide_relations_test.go; rewrite with: go test -run TestGuideRelationTable . -args -write-guide).",
+  "labels": {
+    "de": {
+      "title": "Datenmodell von OpenEAM",
+      "generated": "Diese Seite ist erzeugt, nicht von Hand geschrieben: Schlüssel, Anzeigenamen, Datentypen, Auswahlwerte und erlaubte Beziehungen kommen aus dem Modell im Code (`internal/model/model.go`) und den Sprachdateien (`lang/de.json`, `lang/en.json`), die Beschreibungen aus `docs/datenmodell-texte.json`. Ein Test (`TestDataModelDoc`) schlägt an, sobald die Seite nicht mehr zum Modell passt. Neu schreiben: `go test -run TestDataModelDoc . -args -write-datamodel`. Die Seite beschreibt das Programm, wie es heute ist.",
+      "other_language": "English version: [docs/en/data-model.md](en/data-model.md).",
+      "h_overview": "Elementtypen im Überblick",
+      "h_types": "Felder je Elementtyp",
+      "h_rels": "Beziehungstypen",
+      "h_rel_attrs": "Attribute von Beziehungen",
+      "h_derived": "Abgeleitete Angaben (nicht gespeichert)",
+      "h_general": "Allgemeine Hinweise",
+      "col_type": "Typ",
+      "col_key": "Schlüssel",
+      "col_de": "Deutsch",
+      "col_en": "Englisch",
+      "col_prefix": "Kennung",
+      "col_desc": "Beschreibung",
+      "col_detail": "Angabe",
+      "col_kind": "Datentyp",
+      "col_values": "Werte",
+      "col_required": "Pflicht",
+      "col_import": "Import",
+      "col_manual": "Handpflege",
+      "col_api": "Schlüssel in `/api/v1` (`derived`)",
+      "col_rule": "Regel",
+      "col_property": "Eigenschaft",
+      "col_value": "Wert",
+      "row_display": "Anzeige",
+      "row_inverse": "Gegenrichtung",
+      "row_ends": "Von → Nach",
+      "row_direction": "Richtung",
+      "row_attrs": "Attribute",
+      "row_rules": "Besondere Regeln",
+      "kind_text": "Text",
+      "kind_date": "Datum",
+      "kind_int": "Zahl",
+      "kind_enum": "Auswahl",
+      "yes": "ja",
+      "no": "nein",
+      "optional": "optional",
+      "any_type": "jeder Typ",
+      "same_type": "beide Enden vom selben Typ",
+      "except": "nicht, wenn ein Ende vom Typ {type} ist",
+      "except_many": "nicht, wenn ein Ende von einem dieser Typen ist: {types}",
+      "directed": "gerichtet, von „Von“ nach „Nach“",
+      "none": "–",
+      "prefix_text": "Kennung mit Präfix {de} (englische Oberfläche {en}).",
+      "note_missing": "Heute nicht umgesetzt",
+      "note_open": "Offene Frage",
+      "intro_types": "Jedes Element hat eine Kennung (Pflicht, eindeutig, wird nicht geändert) und Felder. Jeder Wert trägt seine Herkunft: Quelle, Zeitpunkt und Konto. Liefern mehrere Quellen einen Wert, gilt der Wert der Quelle mit der höchsten Priorität, bei Gleichstand der jüngere. „Import“: Das Feld lässt sich über Excel oder CSV und über `/api/v1` liefern. „Handpflege“: Das Feld lässt sich in der Oberfläche ändern; der Handwert hat die Quelle „manuell“ mit der Priorität 90 und gilt nur, wenn keine Quelle mit höherer Priorität einen Wert hat. Pflicht sind nur Kennung und Name; der Zustand ist keine Pflicht, ein leerer Zustand gilt als „Ist“. Einen Mandanten gibt es im Modell nicht; er ist nur als ruhende Spalte `tenant` in der Datenbank vorbereitet.",
+      "intro_rels": "Beziehungen sind typisiert und gerichtet. Erlaubt sind nur die genannten Kombinationen; Handpflege, Import und Schnittstelle prüfen sie gleich (`RelTypeOK`). Beziehungen lassen sich importieren, liefern und von Hand anlegen und löschen. Beziehungen haben weder Zustand noch Gültigkeit; eine Beziehung gilt, solange beide Elemente gelten. Unter „Attribute“ steht, was je Typ gedacht ist und was das Formular der Oberfläche anbietet; Handpflege über die Endpunkte, Import und Schnittstelle nehmen dagegen jedes Beziehungsattribut an jeder Beziehung an.",
+      "intro_derived": "Diese Angaben rechnet nur der Server, die Oberfläche zeigt sie an, `/api/v1/elements` liefert sie unter `derived` mit Begründung unter `reasons`. Sie werden nie gespeichert.",
+      "guide_rel_intro": "Die folgende Übersicht ist aus dem Programm erzeugt. Sie nennt je Elementart alle Beziehungen, die das Programm erlaubt. **A** ist ein Element dieser Art, **B** das andere Element. „Allgemeine Abhängigkeit“ steht jeweils zuletzt: Sie passt fast immer, deshalb nur wählen, wenn keine genauere Art passt.",
+      "guide_rel_col_kind": "Beziehung",
+      "guide_rel_col_partner": "Elementart von B",
+      "guide_rel_col_meaning": "Bedeutung",
+      "guide_rel_none": "Keine Beziehungen möglich.",
+      "guide_rel_all": "alle Elementarten",
+      "guide_rel_all_except": "alle Elementarten außer {list}",
+      "guide_rel_and": " und "
+    },
+    "en": {
+      "title": "Data model of OpenEAM",
+      "generated": "This page is generated, not written by hand: keys, display names, data types, choice values and allowed relationships come from the model in the code (`internal/model/model.go`) and the language files (`lang/de.json`, `lang/en.json`), the descriptions from `docs/datenmodell-texte.json`. A test (`TestDataModelDoc`) fails as soon as the page no longer matches the model. Rewrite it with `go test -run TestDataModelDoc . -args -write-datamodel`. The page describes the program as it is today.",
+      "other_language": "German version: [docs/datenmodell.md](../datenmodell.md).",
+      "h_overview": "Element types at a glance",
+      "h_types": "Fields per element type",
+      "h_rels": "Relationship types",
+      "h_rel_attrs": "Attributes of relationships",
+      "h_derived": "Derived details (not stored)",
+      "h_general": "General notes",
+      "col_type": "Type",
+      "col_key": "Key",
+      "col_de": "German",
+      "col_en": "English",
+      "col_prefix": "ID",
+      "col_desc": "Description",
+      "col_detail": "Detail",
+      "col_kind": "Data type",
+      "col_values": "Values",
+      "col_required": "Required",
+      "col_import": "Import",
+      "col_manual": "Manual",
+      "col_api": "Key in `/api/v1` (`derived`)",
+      "col_rule": "Rule",
+      "col_property": "Property",
+      "col_value": "Value",
+      "row_display": "Display",
+      "row_inverse": "Other direction",
+      "row_ends": "From → To",
+      "row_direction": "Direction",
+      "row_attrs": "Attributes",
+      "row_rules": "Special rules",
+      "kind_text": "Text",
+      "kind_date": "Date",
+      "kind_int": "Number",
+      "kind_enum": "Choice",
+      "yes": "yes",
+      "no": "no",
+      "optional": "optional",
+      "any_type": "any type",
+      "same_type": "both ends of the same type",
+      "except": "not if one end is of type {type}",
+      "except_many": "not if one end is of one of these types: {types}",
+      "directed": "directed, from ‘From’ to ‘To’",
+      "none": "–",
+      "prefix_text": "ID with the prefix {en} (German user interface {de}).",
+      "note_missing": "Not implemented today",
+      "note_open": "Open question",
+      "intro_types": "Every element has an ID (required, unique, never changed) and fields. Every value carries its origin: source, time and account. If several sources deliver a value, the value of the source with the highest priority applies, on a tie the more recent one. ‘Import’: the field can be delivered via Excel or CSV and via `/api/v1`. ‘Manual’: the field can be changed in the user interface; the manual value has the source ‘manual’ with priority 90 and only applies if no source with a higher priority has a value. Only ID and name are required; the state is not required, an empty state counts as ‘Current’. There is no tenant in the model; it is only prepared as the dormant column `tenant` in the database.",
+      "intro_rels": "Relationships are typed and directed. Only the combinations listed are allowed; manual maintenance, import and the API check them in the same way (`RelTypeOK`). Relationships can be imported, delivered, and created and deleted by hand. Relationships have neither a state nor a validity; a relationship applies as long as both elements apply. ‘Attributes’ lists what is meant for each type and what the form in the user interface offers; manual maintenance via the endpoints, import and the API, however, accept every relationship attribute on every relationship.",
+      "intro_derived": "Only the server calculates these details; the user interface shows them, `/api/v1/elements` returns them under `derived` with the reason under `reasons`. They are never stored.",
+      "guide_rel_intro": "The following overview is generated from the program. For each kind of element it lists every relationship the program allows. **A** is an element of this kind, **B** the other element. ‘General dependency’ always comes last: it almost always fits, so only choose it if no more specific kind fits.",
+      "guide_rel_col_kind": "Relationship",
+      "guide_rel_col_partner": "Kind of B",
+      "guide_rel_col_meaning": "Meaning",
+      "guide_rel_none": "No relationships possible.",
+      "guide_rel_all": "all kinds of element",
+      "guide_rel_all_except": "all kinds of element except {list}",
+      "guide_rel_and": " and "
+    }
+  },
+  "general_notes": [
+    {
+      "kind": "missing",
+      "de": "Ein Element hat genau eine Kennung, nicht mehrere externe IDs mit Quellsystem; welche Quelle einen Wert geliefert hat, steht je Wert.",
+      "en": "An element has exactly one ID, not several external IDs with source system; which source delivered a value is recorded per value."
+    }
+  ],
+  "types": {
+    "strategy": {
+      "de": "Strategische Ziele des Unternehmens und ihre Treiber (Feld „Typ“); als Zeitraum eines Ziels gilt seine Gültigkeit. Ein Treiber zeigt mit „trägt bei zu“ auf ein Ziel. Initiativen mit Terminen sind Vorhaben.",
+      "en": "Strategic goals of the company and their drivers (field ‘Type’); the validity of a goal counts as its period. A driver points to a goal with ‘contributes to’. Initiatives with dates are initiatives (their own type)."
+    },
+    "capability": {
+      "de": "Fähigkeiten des Unternehmens (Business Capabilities), in einer Hierarchie über „ist Teil von“.",
+      "en": "Business capabilities of the company, in a hierarchy via ‘is part of’."
+    },
+    "application": {
+      "de": "Anwendungssysteme, die Fähigkeiten unterstützen und auf IT-Systemen laufen.",
+      "en": "Applications that support capabilities and run on IT systems.",
+      "notes": [
+        {
+          "kind": "missing",
+          "de": "Ein Feld „Beschreibung“; heute übernimmt „Fachlicher Zweck“ die Rolle.",
+          "en": "A field ‘Description’; today ‘Business purpose’ takes its place."
+        },
+        {
+          "kind": "missing",
+          "de": "Der Schutzbedarf lässt sich nicht mit Begründung überschreiben; er ist nur abgeleitet (siehe unten).",
+          "en": "The protection requirement cannot be overridden with a reason; it is only derived (see below)."
+        }
+      ]
+    },
+    "it_system": {
+      "de": "IT-Systeme wie Server, Datenbanken, Plattformen oder virtuelle Maschinen, auf denen Anwendungen laufen.",
+      "en": "IT systems such as servers, databases, platforms or virtual machines on which applications run.",
+      "notes": [
+        {
+          "kind": "missing",
+          "de": "Ein Feld „Beschreibung“.",
+          "en": "A field ‘Description’."
+        }
+      ]
+    },
+    "hardware": {
+      "de": "Geräte, auf denen IT-Systeme laufen, mit Standort über „befindet sich in“.",
+      "en": "Devices on which IT systems run, with their location via ‘is located in’.",
+      "notes": [
+        {
+          "kind": "missing",
+          "de": "Ein Feld „Beschreibung“.",
+          "en": "A field ‘Description’."
+        }
+      ]
+    },
+    "business_unit": {
+      "de": "Organisationseinheiten: Abteilungen und andere Teile der Organisation, die Fähigkeiten ausführen und Anwendungen nutzen; keine Schicht der Landkarte.",
+      "en": "Organization units: departments and other parts of the organisation that perform capabilities and use applications; not a layer of the map."
+    },
+    "stakeholder": {
+      "de": "Stakeholder: Gruppen oder Klassen mit einem Anliegen (Kunden, Aufsichtsbehörde, Betriebsrat), keine Personen; sie führen nichts aus und nutzen nichts. Keine Schicht der Landkarte.",
+      "en": "Stakeholders: groups or classes with a concern (customers, a regulator, the works council), not persons; they perform nothing and use nothing. Not a layer of the map."
+    },
+    "initiative": {
+      "de": "Vorhaben mit Terminen und Status, die Elemente betreffen und Zielen dienen; Status, Beginn und Ende stehen an Stelle von Lebenszyklusstatus, Zustand und Gültigkeit.",
+      "en": "Initiatives with dates and status that affect elements and serve goals; status, start and end take the place of lifecycle status, state and validity."
+    },
+    "location": {
+      "de": "Standorte wie Rechenzentren, Cloud-Regionen und Büros; aus ihnen folgt die Betriebsart.",
+      "en": "Locations such as data centres, cloud regions and offices; the deployment model follows from them.",
+      "notes": [
+        {
+          "kind": "missing",
+          "de": "Ein Feld „Beschreibung“.",
+          "en": "A field ‘Description’."
+        },
+        {
+          "kind": "missing",
+          "de": "Lebenszyklusstatus, Zustand und Gültigkeit, damit ein Standort im Zielbild entfallen oder hinzukommen kann; „Verantwortlich“ fehlt ebenfalls.",
+          "en": "Lifecycle status, state and validity, so that a location can disappear or appear in the target state; ‘Responsible’ is missing as well."
+        }
+      ]
+    },
+    "data_object": {
+      "de": "Datenobjekte mit Datenklasse und Schutzbedarf, die Anwendungen verarbeiten.",
+      "en": "Data objects with data classification and protection requirement that applications process.",
+      "notes": [
+        {
+          "kind": "missing",
+          "de": "Ein Feld „Beschreibung“.",
+          "en": "A field ‘Description’."
+        },
+        {
+          "kind": "missing",
+          "de": "Lebenszyklusstatus, Zustand und Gültigkeit, damit ein Datenobjekt im Zielbild entfallen oder hinzukommen kann; verantwortlich ist „Fachlich Verantwortlicher“.",
+          "en": "Lifecycle status, state and validity, so that a data object can disappear or appear in the target state; the business owner is the responsible person."
+        }
+      ]
+    }
+  },
+  "attrs": {
+    "name": {
+      "required": true,
+      "de": "Name des Elements, wie er auf der Landkarte steht.",
+      "en": "Name of the element as shown on the map."
+    },
+    "description": {
+      "de": "Beschreibung in freiem Text.",
+      "en": "Description as free text."
+    },
+    "kind": {
+      "de": "Sorte des Strategie-Elements, angezeigt als „Typ“: „Ziel“ oder „Treiber“. Ein leeres Feld gilt als „Ziel“ (`model.IsGoal`), auch für alte Daten; das Programm schreibt dabei nichts nach. Ein Treiber ohne „trägt bei zu“ zu einem Ziel ist Lückenart 14 (`driver_without_goal`, nur Ist-Stand, niedrig).",
+      "en": "Sort of strategy element, shown as ‘Type’: ‘Goal’ or ‘Driver’. An empty field counts as ‘Goal’ (`model.IsGoal`), also for old data; the program writes nothing back. A driver without ‘contributes to’ to a goal is gap kind 14 (`driver_without_goal`, current state only, low)."
+    },
+    "priority": {
+      "de": "Priorität des Ziels.",
+      "en": "Priority of the goal."
+    },
+    "lifecycle_status": {
+      "de": "Stand im Lebenszyklus; „Außer Betrieb“ zählt in Ableitungen nicht, „In Planung“ gilt im Zielbild als „Aktiv“.",
+      "en": "Stage in the lifecycle; ‘Retired’ does not count in derived details, ‘Planned’ counts as ‘Active’ in the target state."
+    },
+    "state": {
+      "de": "In welches Bild das Element gehört: Ist (heute real), Soll (geplant) oder Übergang; leer gilt als Ist.",
+      "en": "Which picture the element belongs to: Current (real today), Target (planned) or Transition; empty counts as Current."
+    },
+    "valid_from": {
+      "de": "Ab diesem Tag gibt es das Element im Zielbild.",
+      "en": "From this day the element exists in the target state."
+    },
+    "valid_until": {
+      "de": "Nach diesem Tag gibt es das Element im Zielbild nicht mehr.",
+      "en": "After this day the element no longer exists in the target state."
+    },
+    "responsible": {
+      "de": "Verantwortliche Person oder Rolle als Text.",
+      "en": "Responsible person or role as text.",
+      "by_type": {
+        "business_unit": {
+          "de": "Leitung der Organisationseinheit als Text.",
+          "en": "Head of the organization unit as text."
+        },
+        "initiative": {
+          "de": "Verantwortliche Person des Vorhabens als Text.",
+          "en": "Person responsible for the initiative as text."
+        }
+      }
+    },
+    "hierarchy_level": {
+      "de": "Tiefe im Fähigkeitsbaum, ganze Zahl ab 1; die Hierarchie selbst entsteht über „ist Teil von“.",
+      "en": "Depth in the capability tree, whole number from 1; the hierarchy itself comes from ‘is part of’."
+    },
+    "maturity": {
+      "de": "Reifegrad als ganze Zahl von 1 bis 5.",
+      "en": "Maturity as a whole number from 1 to 5.",
+      "notes": [
+        {
+          "kind": "missing",
+          "de": "Datum der Einschätzung und Bewertender als eigene Angaben.",
+          "en": "Date of the assessment and assessor as details of their own."
+        }
+      ]
+    },
+    "strategic_importance": {
+      "de": "Strategische Bedeutung der Fähigkeit.",
+      "en": "Strategic importance of the capability."
+    },
+    "capability_kind": {
+      "de": "Art der Fähigkeit: Tagesgeschäft, Steuerung oder Veränderung.",
+      "en": "Type of capability: daily business, steering or change."
+    },
+    "stakeholder_kind": {
+      "de": "Ob die Gruppe zum Unternehmen gehört (intern, etwa Betriebsrat) oder nicht (extern, etwa Kunden). Eine Organisationseinheit mit Anliegen braucht keinen eigenen Stakeholder; sie hat das Anliegen selbst.",
+      "en": "Whether the group belongs to the company (internal, such as the works council) or not (external, such as customers). An organization unit with a concern needs no stakeholder of its own; it has the concern itself."
+    },
+    "business_purpose": {
+      "de": "Wofür das System genutzt wird, kurz beschrieben.",
+      "en": "What the system is used for, in brief."
+    },
+    "application_type": {
+      "de": "Art der Anwendung, etwa Standardsoftware, Eigenentwicklung, SaaS oder Individualanpassung.",
+      "en": "Kind of application, for example standard software, in-house development, SaaS or customised standard software.",
+      "notes": [
+        {
+          "kind": "missing",
+          "de": "Die vier Werte als Auswahl; heute ist das Feld Freitext.",
+          "en": "The four values as a choice; today the field is free text."
+        }
+      ]
+    },
+    "vendor": {
+      "de": "Hersteller oder entwickelnde Einheit.",
+      "en": "Vendor or developing unit."
+    },
+    "version": {
+      "de": "Eingesetzte Version.",
+      "en": "Version in use."
+    },
+    "criticality": {
+      "de": "Bedeutung für den Geschäftsbetrieb.",
+      "en": "Importance for business operations.",
+      "by_type": {
+        "it_system": {
+          "de": "Bedeutung für den Geschäftsbetrieb; optional, leer gilt der abgeleitete Wert (siehe unten).",
+          "en": "Importance for business operations; optional, if empty the derived value applies (see below)."
+        },
+        "hardware": {
+          "de": "Bedeutung für den Geschäftsbetrieb; optional, leer gilt der abgeleitete Wert (siehe unten).",
+          "en": "Importance for business operations; optional, if empty the derived value applies (see below)."
+        }
+      },
+      "notes": [
+        {
+          "kind": "missing",
+          "de": "Bei Anwendungssystemen ein abgeleiteter Vorschlagswert.",
+          "en": "For applications, a derived suggested value."
+        }
+      ]
+    },
+    "business_value": {
+      "de": "Fachlicher Wert der Anwendung für das Portfolio, ganze Zahl von 1 bis 4 ohne Mitte: 1 kaum, 2 wenig (niedrig), 3 deutlich, 4 unverzichtbar (hoch).",
+      "en": "Business value of the application for the portfolio, whole number from 1 to 4 without a middle: 1 hardly, 2 a little (low), 3 clearly, 4 indispensable (high)."
+    },
+    "technical_quality": {
+      "de": "Technische Qualität der Anwendung für das Portfolio, ganze Zahl von 1 bis 4 ohne Mitte: 1 nicht mehr tragbar, 2 mit deutlichen Mängeln (niedrig), 3 solide, 4 sehr gut (hoch).",
+      "en": "Technical quality of the application for the portfolio, whole number from 1 to 4 without a middle: 1 no longer acceptable, 2 with clear shortcomings (low), 3 solid, 4 very good (high)."
+    },
+    "portfolio_decision": {
+      "de": "Was mit der Anwendung geschehen soll: laufen lassen (tolerieren), ausbauen (investieren), auf eine neue Grundlage bringen (migrieren) oder ablösen und abschalten (eliminieren). Nur ein Administrator setzt sie; über die Schnittstelle lässt sie sich nur lesen.",
+      "en": "What is to happen to the application: keep it running (tolerate), extend it (invest), move it to a new foundation (migrate) or replace and switch it off (eliminate). Only an administrator sets it; through the API it can only be read."
+    },
+    "assessment_note": {
+      "de": "Begründung der beiden Bewertungen und der Portfolio-Entscheidung, kurz beschrieben.",
+      "en": "Rationale for the two ratings and the portfolio decision, in short."
+    },
+    "operating_mode": {
+      "de": "Betriebsart als Text, gedacht für SaaS ohne eigenes IT-System; ein Eintrag geht der Ableitung vor.",
+      "en": "Deployment model as text, meant for SaaS without its own IT system; an entry takes precedence over the derived value."
+    },
+    "support_and_operations": {
+      "de": "Zuständiges Team, Dienstleister, Kontakt und Service-Zeiten als Text.",
+      "en": "Team, service provider, contact and service hours as text."
+    },
+    "vendor_support_until": {
+      "de": "Letzter Tag des Herstellersupports; Grundlage des Handlungsbedarfs.",
+      "en": "Last day of vendor support; basis of the need for action."
+    },
+    "internal_support_until": {
+      "de": "Letzter Tag des internen Supports; Grundlage des Handlungsbedarfs.",
+      "en": "Last day of internal support; basis of the need for action."
+    },
+    "system_kind": {
+      "de": "Art des Systems, etwa Server, Datenbank, Middleware oder virtuelle Maschine.",
+      "en": "Type of system, for example server, database, middleware or virtual machine."
+    },
+    "os_and_version": {
+      "de": "Betriebssystem mit Version.",
+      "en": "Operating system with version."
+    },
+    "environment": {
+      "de": "Umgebung, in der das System läuft.",
+      "en": "Environment in which the system runs."
+    },
+    "device_type": {
+      "de": "Art des Geräts, etwa Server, Storage oder Netzwerkgerät.",
+      "en": "Type of device, for example server, storage or network device."
+    },
+    "vendor_and_model": {
+      "de": "Hersteller und Modell des Geräts.",
+      "en": "Vendor and model of the device."
+    },
+    "serial_number": {
+      "de": "Seriennummer des Geräts.",
+      "en": "Serial number of the device."
+    },
+    "purchase_date": {
+      "de": "Tag der Anschaffung.",
+      "en": "Day of purchase."
+    },
+    "warranty_until": {
+      "de": "Ende der Garantie oder der Abschreibung.",
+      "en": "End of the warranty or of depreciation."
+    },
+    "abbreviation": {
+      "de": "Kürzel der Organisationseinheit.",
+      "en": "Abbreviation of the organization unit."
+    },
+    "status": {
+      "de": "Status des Vorhabens; „zurückgestellt“ wirkt im Zielbild nie.",
+      "en": "Status of the initiative; ‘on hold’ never takes effect in the target state."
+    },
+    "start_date": {
+      "de": "Beginn des Vorhabens; darf nicht nach dem Ende liegen.",
+      "en": "Start of the initiative; must not be after the end."
+    },
+    "end_date": {
+      "de": "Ende des Vorhabens; zu diesem Tag wirkt es im Zielbild, ohne Ende wirkt es nicht.",
+      "en": "End of the initiative; it takes effect in the target state on this day, without an end it does not take effect."
+    },
+    "adm_phase": {
+      "de": "Phase im TOGAF-ADM als Text.",
+      "en": "Phase in the TOGAF ADM as text."
+    },
+    "location_type": {
+      "de": "Art des Standorts; eine Cloud-Region ergibt die Betriebsart Cloud.",
+      "en": "Type of location; a cloud region gives the deployment model cloud."
+    },
+    "address_or_region": {
+      "de": "Anschrift oder Region als Text.",
+      "en": "Address or region as text."
+    },
+    "operator": {
+      "de": "Betreiber des Standorts, etwa eigenes Haus oder Dienstleister; bestimmt die abgeleitete Betriebsart mit.",
+      "en": "Operator of the location, for example in-house or a service provider; helps determine the derived deployment model."
+    },
+    "data_class": {
+      "de": "Datenklasse des Datenobjekts.",
+      "en": "Data classification of the data object."
+    },
+    "protection_need": {
+      "de": "Schutzbedarf des Datenobjekts; hier wird er gepflegt, Anwendungen erben den Höchstwert.",
+      "en": "Protection requirement of the data object; it is maintained here, applications inherit the highest value."
+    },
+    "business_owner": {
+      "de": "Fachlich verantwortliche Person oder Rolle.",
+      "en": "Person or role with business responsibility."
+    },
+    "retention_period": {
+      "de": "Aufbewahrungsdauer in Jahren oder als Text, etwa eine gesetzliche Frist.",
+      "en": "Retention period in years or as text, for example a legal period."
+    }
+  },
+  "rels": {
+    "supports": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Ein Anwendungssystem unterstützt eine Fähigkeit.",
+      "en": "An application supports a capability.",
+      "rules": {
+        "de": "Grundlage der Lückenarten „Fähigkeit ohne unterstützende Anwendung“ und „Anwendung ohne unterstützte Fähigkeit“.",
+        "en": "Basis of the gap kinds ‘capability without supporting application’ and ‘application without supported capability’."
+      }
+    },
+    "runs_on": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Ein Anwendungssystem oder IT-System läuft auf einem IT-System oder einer Hardware.",
+      "en": "An application or IT system runs on an IT system or hardware.",
+      "rules": {
+        "de": "Trägt Kritikalität (entgegen der Richtung), Standort und Betriebsart; zyklenfest.",
+        "en": "Carries criticality (against the direction), location and deployment model; safe against cycles."
+      }
+    },
+    "contributes_to": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Eine Fähigkeit oder ein Ziel trägt zu einem Ziel bei.",
+      "en": "A capability or goal contributes to a goal.",
+      "rules": {
+        "de": "–",
+        "en": "–"
+      }
+    },
+    "exchanges_data_with": {
+      "attrs": [
+        "direction",
+        "protocol",
+        "exchange_format",
+        "mode_and_frequency",
+        "data_objects",
+        "description"
+      ],
+      "de": "Schnittstelle zwischen zwei Anwendungssystemen.",
+      "en": "Interface between two applications.",
+      "rules": {
+        "de": "Gibt keine Kritikalität weiter.",
+        "en": "Does not pass on criticality."
+      }
+    },
+    "depends_on": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Allgemeine Abhängigkeit, Grundlage für Auswirkungsanalysen.",
+      "en": "General dependency, basis for impact analyses.",
+      "rules": {
+        "de": "Gibt keine Kritikalität weiter; mit Organisationseinheiten gibt es dafür „führt aus“ und „nutzt“. Mit einem Vorhaben an einem Ende ohne Wirkung im Abhängigkeitsgraphen, nur Hinweis für die Planung.",
+        "en": "Does not pass on criticality; for organization units there are ‘performs’ and ‘uses’ instead. With an initiative at either end, no impact in the dependency graph, only a planning hint."
+      }
+    },
+    "replaces": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Ein Nachfolger löst einen Vorgänger ab.",
+      "en": "A successor replaces a predecessor.",
+      "rules": {
+        "de": "Ein Nachfolger zählt beim Handlungsbedarf nur, wenn er zum Support-Ende des Vorgängers gilt.",
+        "en": "A successor only counts for the need for action if it is valid at the end of support of the predecessor."
+      }
+    },
+    "part_of": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Hierarchie, etwa Unterfähigkeit oder Untereinheit einer Organisationseinheit.",
+      "en": "Hierarchy, for example a sub-capability or a sub-unit of an organization unit.",
+      "rules": {
+        "de": "Ein Ring wird beim Anlegen abgelehnt, auf allen Wegen; Pflegende Konten vererben sich nach unten; die Nutzung einer Untereinheit zählt bei der übergeordneten Einheit.",
+        "en": "A ring is rejected when created, on every path; maintainers are inherited downwards; use by a sub-unit counts for the parent organization unit."
+      }
+    },
+    "processes": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Ein Anwendungssystem verarbeitet oder speichert ein Datenobjekt.",
+      "en": "An application processes or stores a data object.",
+      "rules": {
+        "de": "Grundlage des abgeleiteten Schutzbedarfs.",
+        "en": "Basis of the derived protection requirement."
+      }
+    },
+    "affects": {
+      "attrs": [
+        "effect",
+        "description"
+      ],
+      "de": "Ein Vorhaben betrifft ein Element.",
+      "en": "An initiative affects an element.",
+      "rules": {
+        "de": "Die Wirkung bestimmt das Zielbild zum Ende des Vorhabens; ohne Wirkung wirkt es nicht auf das Element. Pfleger dürfen sie nicht anlegen.",
+        "en": "The effect determines the target state at the end of the initiative; without an effect it has no effect on the element. Maintainers may not create it."
+      }
+    },
+    "serves": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Ein Vorhaben dient einem Ziel.",
+      "en": "An initiative serves a goal.",
+      "rules": {
+        "de": "Pfleger dürfen sie nicht anlegen.",
+        "en": "Maintainers may not create it."
+      }
+    },
+    "located_in": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Ein IT-System oder eine Hardware befindet sich in einem Standort.",
+      "en": "An IT system or hardware is located in a location.",
+      "rules": {
+        "de": "Bestimmt Standort und Betriebsart; trägt Kritikalität wie „läuft auf“.",
+        "en": "Determines location and deployment model; carries criticality like ‘runs on’."
+      }
+    },
+    "performs": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Eine Organisationseinheit führt eine Fähigkeit aus.",
+      "en": "An organization unit performs a capability.",
+      "rules": {
+        "de": "Grundlage von „Genutzt von“ (über „unterstützt“ bis zu Anwendungen, IT-Systemen und Hardware).",
+        "en": "Basis of ‘Used by’ (via ‘supports’ down to applications, IT systems and hardware)."
+      }
+    },
+    "uses": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Eine Organisationseinheit nutzt ein Anwendungssystem direkt, für Ausnahmen ohne Fähigkeit.",
+      "en": "An organization unit uses an application directly, for exceptions without a capability.",
+      "rules": {
+        "de": "Grundlage von „Genutzt von“ („direkt“).",
+        "en": "Basis of ‘Used by’ (‘directly’)."
+      }
+    },
+    "has_concern": {
+      "attrs": [
+        "description"
+      ],
+      "de": "Ein Stakeholder oder eine Organisationseinheit hat ein Anliegen an einem Strategie-Element, direkt an einem Ziel oder an einem Treiber, der zu einem Ziel beiträgt.",
+      "en": "A stakeholder or an organization unit has a concern about a strategy element, directly about a goal or about a driver that contributes to a goal.",
+      "rules": {
+        "de": "Ohne Wirkung im Abhängigkeitsgraphen. Grundlage der Lückenart 15 „Ziel ohne Stakeholder“ (`goal_without_stakeholder`, nur Ist-Stand, niedrig): Ein Ziel ohne Anliegen, weder direkt noch über einen Treiber oder ein untergeordnetes Ziel, das über beliebig viele Stufen „trägt bei zu“, ist eine Lücke; Elemente „Außer Betrieb“ zählen nicht. Die Art gilt erst, wenn es mindestens eine Beziehung „hat Anliegen“ gibt.",
+        "en": "No impact in the dependency graph. Basis of gap kind 15 ‘Goal without a stakeholder’ (`goal_without_stakeholder`, current state only, low): a goal without a concern, neither directly nor through a driver or a sub-goal that ‘contributes to’ it over any number of steps, is a gap; elements that are ‘Retired’ do not count. The kind only applies once there is at least one ‘has a concern about’ relationship."
+      }
+    }
+  },
+  "rel_attrs": {
+    "direction": {
+      "de": "Richtung der Schnittstelle als Text.",
+      "en": "Direction of the interface as text.",
+      "notes": [
+        {
+          "kind": "missing",
+          "de": "Die Richtung als Auswahl (unidirektional von, nach oder bidirektional).",
+          "en": "The direction as a choice (one-way from, to or two-way)."
+        }
+      ]
+    },
+    "protocol": {
+      "de": "Protokoll, etwa REST, SOAP, SFTP oder Message Queue.",
+      "en": "Protocol, for example REST, SOAP, SFTP or message queue."
+    },
+    "exchange_format": {
+      "de": "Austauschformat, etwa JSON, XML oder CSV.",
+      "en": "Exchange format, for example JSON, XML or CSV."
+    },
+    "mode_and_frequency": {
+      "de": "Art und Takt, etwa Echtzeit, Batch oder ereignisgesteuert, mit Frequenz.",
+      "en": "Mode and frequency, for example real time, batch or event-driven, with frequency."
+    },
+    "data_objects": {
+      "de": "Ausgetauschte Datenobjekte als Text.",
+      "en": "Data objects exchanged, as text.",
+      "notes": [
+        {
+          "kind": "missing",
+          "de": "Eine Verknüpfung zu den Datenobjekten, die auch für deren Schutzbedarf zählt.",
+          "en": "A link to the data objects that also counts for their protection requirement."
+        }
+      ]
+    },
+    "description": {
+      "de": "Beschreibung der Beziehung in freiem Text.",
+      "en": "Description of the relationship as free text."
+    },
+    "effect": {
+      "de": "Wirkung eines Vorhabens auf das betroffene Element im Zielbild; darf leer bleiben.",
+      "en": "Effect of an initiative on the affected element in the target state; may stay empty."
+    }
+  },
+  "rel_notes": [],
+  "derived": {
+    "criticality": {
+      "name": {
+        "de": "Kritikalität (IT-Systeme, Hardware)",
+        "en": "Criticality (IT systems, hardware)"
+      },
+      "de": "Höchster Wert der Elemente, die direkt oder über mehrere Stufen über „läuft auf“ oder „befindet sich in“ darauf liegen, im gewählten Bild; „Außer Betrieb“ zählt nicht, ein eigener Wert geht vor.",
+      "en": "Highest value of the elements that rest on it directly or over several levels via ‘runs on’ or ‘is located in’, in the chosen picture; ‘Retired’ does not count, an own value takes precedence."
+    },
+    "operating_mode": {
+      "name": {
+        "de": "Betriebsart (Anwendungen, IT-Systeme)",
+        "en": "Deployment model (applications, IT systems)"
+      },
+      "de": "Aus dem Standort: Cloud-Region ergibt Cloud, Betreiber „eigenes Haus“ ergibt eigenen Standort, ein anderer Betreiber Rechenzentrum eines Dienstleisters; ein eigener Wert geht vor.",
+      "en": "From the location: a cloud region gives cloud, operator ‘in-house’ gives own site, another operator a service provider’s data centre; an own value takes precedence."
+    },
+    "protection_need": {
+      "name": {
+        "de": "Schutzbedarf (Anwendungen)",
+        "en": "Protection requirement (applications)"
+      },
+      "de": "Höchster Schutzbedarf der Datenobjekte, die die Anwendung über „verarbeitet“ verarbeitet.",
+      "en": "Highest protection requirement of the data objects that the application processes via ‘processes’.",
+      "notes": [
+        {
+          "kind": "missing",
+          "de": "Datenobjekte, die über Schnittstellen fließen, zählen nicht mit.",
+          "en": "Data objects that flow through interfaces do not count."
+        }
+      ]
+    },
+    "location": {
+      "name": {
+        "de": "Standort",
+        "en": "Location"
+      },
+      "de": "Der Standort über „befindet sich in“, sonst der erste über „läuft auf“ (bis zu sechs Stufen); auch für die Gruppierung der Landkarte nach Standort.",
+      "en": "The location via ‘is located in’, otherwise the first one via ‘runs on’ (up to six levels); also used to group the map by location."
+    },
+    "used_by": {
+      "name": {
+        "de": "Genutzt von",
+        "en": "Used by"
+      },
+      "de": "Organisationseinheiten, die ein Element nutzen: über „führt aus“ und „unterstützt“ (auch über Unterfähigkeiten), über „nutzt“ und weiter über „läuft auf“; eine Untereinheit zählt bei der übergeordneten Einheit, „Außer Betrieb“ zählt nicht.",
+      "en": "Organization units that use an element: via ‘performs’ and ‘supports’ (also via sub-capabilities), via ‘uses’ and further via ‘runs on’; a sub-unit counts for its parent unit, ‘Retired’ does not count."
+    },
+    "action_needed": {
+      "name": {
+        "de": "Handlungsbedarf",
+        "en": "Need for action"
+      },
+      "de": "Das frühere Support-Ende liegt im Vorlauf (Vorgabe 12 Monate) oder ist vorbei, und kein Nachfolger über „löst ab“ gilt zum Support-Ende; „Außer Betrieb“ ist ausgenommen.",
+      "en": "The earlier end of support falls within the lead time (default 12 months) or has passed, and no successor via ‘replaces’ is valid at the end of support; ‘Retired’ is excluded."
+    },
+    "portfolio_suggestion": {
+      "name": {
+        "de": "Vorschlag zur Portfolio-Entscheidung (Anwendungen)",
+        "en": "Suggested portfolio decision (applications)"
+      },
+      "de": "Aus Fachlichem Wert und Technischer Qualität, 3 und 4 gelten als hoch: beide hoch „investieren“, nur der Wert hoch „migrieren“, nur die Qualität hoch „tolerieren“, beide niedrig „eliminieren“. Fehlt eine Bewertung, gibt es keinen Vorschlag. Nur im Ist-Stand und nicht für Anwendungen „Außer Betrieb“; die eingetragene Entscheidung bleibt davon unberührt.",
+      "en": "From business value and technical quality, 3 and 4 count as high: both high ‘invest’, only the value high ‘migrate’, only the quality high ‘tolerate’, both low ‘eliminate’. If a rating is missing, there is no suggestion. Only in the current state and not for retired applications; the decision as entered is not affected."
+    }
+  }
+}
