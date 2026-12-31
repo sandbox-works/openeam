@@ -4,7 +4,7 @@
 
 OpenEAM is a lean tool for the enterprise architecture of small and medium-sized companies. It shows which goals a company has, which capabilities it needs for them and which applications, IT systems and devices are behind them, as a map with their relationships. On top of that come planned initiatives with their roadmap, a target state on a reference date and a gap analysis. The data comes from Excel and CSV lists and can be maintained in the user interface. OpenEAM runs on your own computer or with HTTPS on the network, always with sign-in.
 
-![Map of the sample company Nordwind with the layers strategy, capabilities, applications, IT systems and hardware](docs/bilder/map-en.png)
+<a href="docs/bilder/map-en.png"><img src="docs/bilder/map-en.png" alt="Map of the sample company Nordwind with the layers strategy, capabilities, applications, IT systems and hardware" width="80%"></a>
 
 *Map: all elements in five layers; the colour shows the lifecycle and ⚠ marks where action is needed.*
 
@@ -15,11 +15,11 @@ OpenEAM is a lean tool for the enterprise architecture of small and medium-sized
 - **Start with the lists you have:** import from Excel and CSV, with import templates and a preview before every import.
 - **German and English:** user interface, templates and user guide.
 
-![Portfolio of the sample company Nordwind: nine applications in a matrix of business value and technical quality, with the list below](docs/bilder/portfolio-en.png)
+<a href="docs/bilder/portfolio-en.png"><img src="docs/bilder/portfolio-en.png" alt="Portfolio of the sample company Nordwind: nine applications in a matrix of business value and technical quality, with the list below" width="80%"></a>
 
 *Portfolio: applications by business value and technical quality, with the decision to invest, tolerate, migrate or eliminate.*
 
-![Dependencies of the application ProFab ERP in four levels, from applications, IT systems and hardware to the locations](docs/bilder/dependencies-en.png)
+<a href="docs/bilder/dependencies-en.png"><img src="docs/bilder/dependencies-en.png" alt="Dependencies of the application ProFab ERP in four levels, from applications, IT systems and hardware to the locations" width="80%"></a>
 
 *Dependencies: what an element depends on, or what is affected if it fails, level by level.*
 
@@ -66,6 +66,19 @@ The ‘Import’ page offers two import templates for Excel: a simple one for ap
 - **In a team:** on the network only with HTTPS, with your own certificate or behind a web server ([Sharing with colleagues on the network](docs/en/user-guide/operation.md#sharing-with-colleagues-on-the-network)). For Docker, `Dockerfile` and `deploy/compose.yaml` with Caddy as the web server are included ([Running in a container](docs/en/user-guide/operation.md#running-in-a-container)); there is no ready-made image to download.
 - **Multi-tenant mode:** several strictly separate landscapes in one installation, switched on with `-multi-tenant` ([Multi-tenant mode](docs/en/user-guide/multi-tenant-mode.md)).
 
+## Status and limitations
+
+OpenEAM is an early version. It has not yet been used by real users in a company.
+
+- **Checked** (automated tests and tests by hand): single mode on Linux with import, map, roadmap, gaps, portfolio and dependencies; on Windows 11 starting, import, gaps and portfolio.
+- **No practical experience yet:** the API (details may change before version 1.0), multi-tenant mode and use on a network. There has been no independent security review; by default OpenEAM can only be reached from your own computer.
+- **Size:** intended for a few hundred to a few thousand elements and a handful of simultaneous users; from about 10,000 elements it becomes noticeably slow.
+- **Not checked:** macOS, Linux on ARM, Safari, Podman, screen readers, phones and tablets. Docker was only tried with an earlier state.
+- **Updates** keep your data; [make a backup](docs/en/user-guide/operation.md#backing-up-and-restoring-data) first all the same. Going back is only possible with a backup.
+- **English:** The English texts have not been reviewed by a native speaker; please tell us about mistakes.
+
+Please send feedback as an [issue](https://github.com/sandbox-works/openeam/issues); see [Contributing](CONTRIBUTING.md).
+
 ## Concepts in brief
 
 - **Layers:** The map arranges everything in five layers: strategy (goals), capabilities, applications, IT systems and hardware.
@@ -73,6 +86,8 @@ The ‘Import’ page offers two import templates for Excel: a simple one for ap
 - **Lifecycle:** Every element is Planned, Active, Phasing out or Retired.
 - **Initiatives and roadmap:** An initiative is a planned change with a start and an end; it can bring in, change, replace or retire elements. The roadmap shows the initiatives on a time axis, the target state shows the landscape afterwards.
 - **Gaps:** The gap analysis reports what is missing or risky, for example an application without a relationship or a support that ends soon.
+- **Portfolio:** arranges the applications by Business value and Technical quality in four fields: tolerate, invest, migrate, eliminate. The four fields follow the widely used TIME model (Tolerate, Invest, Migrate, Eliminate). The program makes a suggestion; an administrator enters the decision.
+- **Dependencies:** show, level by level from one element, what is affected if it fails or what it depends on.
 
 More, with a short glossary: [Concepts](docs/en/user-guide/concepts.md).
 

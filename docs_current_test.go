@@ -439,3 +439,34 @@ func TestDocsOptionTablesLikeHelp(t *testing.T) {
 		}
 	}
 }
+
+// docImageRE: an image in a README, an <img> inside the link that opens it in
+// full size; docAnyImageRE: every image, whatever its form.
+var (
+	docImageRE    = regexp.MustCompile(`<a href="([^"]+)"><img src="([^"]+)" alt="([^"]+)" width="\d+%"></a>`)
+	docAnyImageRE = regexp.MustCompile(`<img\b|!\[`)
+)
+
+// TestReadmeImages: every image in the two READMEs exists in the repository,
+// has an alternative text and opens the same file in full size. TestDocPaths
+// checks only links to documents, not images.
+func TestReadmeImages(t *testing.T) {
+	for _, p := range []string{"README.md", "README.en.md"} {
+		b, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		images := docImageRE.FindAllStringSubmatch(string(b), -1)
+		if all := len(docAnyImageRE.FindAllString(string(b), -1)); len(images) == 0 || len(images) != all {
+			t.Errorf("%s: %d of %d images have the expected form", p, len(images), all)
+		}
+		for _, m := range images {
+			if m[1] != m[2] {
+				t.Errorf("%s: the image %s links to %s", p, m[2], m[1])
+			}
+			if st, err := os.Stat(filepath.FromSlash(m[2])); err != nil || !st.Mode().IsRegular() {
+				t.Errorf("%s: image %s does not exist", p, m[2])
+			}
+		}
+	}
+}

@@ -2,7 +2,7 @@
 
 Diese Anleitung beschreibt, was das Programm heute kann und wie man damit arbeitet. Als durchgehendes Beispiel dient die erfundene Firma **Nordwind Maschinenbau GmbH**, ein Maschinenbauer mit etwa 250 Mitarbeitenden. Ihre Daten liegen dem Programm als Beispiel bei.
 
-Welche Version Sie vor sich haben, zeigt das Programm selbst (siehe „Version“ unter [Programm starten](anleitung/betrieb.md#programm-starten)); was sich je Version ändert, steht in [docs/versionen.md](versionen.md). Was noch fehlt, steht unter [Was noch nicht geht](anleitung/fehlersuche.md#was-noch-nicht-geht).
+Welche Version Sie vor sich haben, zeigt das Programm selbst (siehe „Version“ unter [Programm starten](anleitung/betrieb.md#programm-starten)); was sich je Version ändert, steht in [docs/versionen.md](versionen.md). Was noch fehlt, steht unter [Was noch nicht geht](anleitung/fehlersuche.md#was-noch-nicht-geht). Was geprüft ist und wo die Grenzen liegen, steht in der README unter [Stand und Grenzen](../README.md#stand-und-grenzen).
 
 - [Erste Schritte mit Nordwind: in 15 Minuten von der Programmdatei zur Landkarte](anleitung/erste-schritte.md)
 - [Grundbegriffe: Schichten, Elemente, Beziehungen, Quellen, Vorhaben](anleitung/grundbegriffe.md)
