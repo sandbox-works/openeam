@@ -35,17 +35,21 @@ Wer das Programm lieber selbst baut, findet die Befehle in der [README](../../RE
 
 ## 1. Programm starten
 
-Geprüft ist der Start unter Linux (x86-64), unter Windows Bau und Start. Auf dem Mac und unter Linux mit ARM hat das Programm noch niemand gestartet; die Schritte für die Warnungen von Windows und macOS folgen den Beschreibungen von Microsoft und Apple.
+Geprüft ist das Programm unter Windows 11 und unter Linux (x86-64). Auf dem Mac und unter Linux mit ARM hat es noch niemand gestartet.
 
 ### Windows
 
 1. Das Archiv mit der rechten Maustaste anklicken, **Alle extrahieren** wählen und einen festen Ordner angeben, etwa unter „Dokumente“. Nicht aus dem geöffneten Archiv heraus starten.
 2. Im entpackten Ordner `openeam-windows-amd64.exe` doppelt anklicken.
-3. Erscheint „Der Computer wurde durch Windows geschützt“ (SmartScreen), auf **Weitere Informationen** und dann auf **Trotzdem ausführen** klicken. Die Meldung kommt, weil das Programm nicht signiert ist.
+3. Erscheint „Der Computer wurde durch Windows geschützt“ (SmartScreen), auf **Weitere Informationen** und dann auf **Trotzdem ausführen** klicken. Die Meldung kommt nur beim ersten Mal, weil das Programm nicht signiert ist.
+
+Die Windows-Firewall fragt normalerweise nicht nach, weil OpenEAM so gestartet nur auf dem eigenen Rechner (`127.0.0.1`) erreichbar ist. Fragt sie doch, die Anfrage ablehnen: OpenEAM braucht keinen Zugriff von außen.
 
 Auf Rechnern, die eine Firma verwaltet, kann „Trotzdem ausführen“ fehlen; dann hilft nur die eigene IT.
 
 ### macOS
+
+Diese Schritte folgen den Angaben von Apple; wir haben sie nicht selbst ausprobiert.
 
 1. Das Archiv mit einem Doppelklick entpacken und den Ordner an einen festen Platz legen, etwa unter „Dokumente“.
 2. Das Programm doppelt anklicken. macOS (Gatekeeper) blockiert es beim ersten Mal, weil es nicht signiert ist. Die Meldung schließen, das Programm nicht in den Papierkorb legen.
@@ -58,10 +62,23 @@ Auf Rechnern, die eine Firma verwaltet, kann „Trotzdem ausführen“ fehlen; d
 
 ### Danach auf jedem System
 
-1. Das Fenster des Programms zeigt einige Zeilen, darunter `… msg="OpenEAM … läuft auf http://127.0.0.1:8080 (Daten: …, Schemastand …)" …` und `… Einrichtungscode für den ersten Verwalter: 4821-7730 …`. Den Code braucht man gleich; er ist bei jedem Start ein anderer.
+1. Oben im Fenster des Programms steht:
+
+   ```
+   OpenEAM … läuft.
+
+     Im Browser öffnen:  http://127.0.0.1:8080
+     Einrichtungscode:   4821-7730 (für das erste Konto)
+     Ihre Daten:         …
+     Beenden:            dieses Fenster schließen oder Strg+C drücken
+
+   Es folgen technische Meldungen.
+   ```
+
+   Den Code braucht man gleich. Er ist bei jedem Start ein anderer und fehlt, sobald es ein Konto gibt. Die technischen Meldungen darunter kann man übergehen.
 2. Im Browser `http://127.0.0.1:8080` öffnen. Das Fenster des Programms bleibt offen, solange man arbeitet.
 
-Das Programm legt neben der Programmdatei den Ordner `data` mit der Datenbank `openeam.db` an. Jede Änderung wird sofort gespeichert. Zum Beenden im Fenster des Programms Strg+C drücken (auch auf dem Mac die Taste Control).
+Das Programm legt neben der Programmdatei den Ordner `data` mit der Datenbank `openeam.db` an. Jede Änderung wird sofort gespeichert. Zum Beenden das Fenster des Programms schließen oder darin Strg+C drücken (auch auf dem Mac die Taste Control).
 
 ## 2. Ersten Verwalter einrichten
 

@@ -13,7 +13,7 @@ Je Version steht hier, was neu ist und was Betreiber tun müssen.
 
 ## 0.1.0
 
-Erste öffentliche Version. Sie enthält:
+Veröffentlicht am 31.12.2026. Erste öffentliche Version. Sie enthält:
 
 - die **Landkarte** in fünf Schichten (Strategie, Fähigkeiten, Anwendungen, IT-Systeme, Hardware) mit Beziehungen, Organisationseinheiten, Stakeholdern und Treibern,
 - **Vorhaben und Roadmap** mit Zielbild zu einem Stichtag, Planständen, Vergleich zweier Termine und Folgenvorschau,
@@ -24,6 +24,6 @@ Erste öffentliche Version. Sie enthält:
 - die **Schnittstelle** `/api/v1` für andere Programme,
 - Oberfläche und Anleitung auf Deutsch und Englisch.
 
-Fertige Programme gibt es für Windows, macOS (Apple-Chip und Intel) und Linux (x86-64 und ARM). Unter Linux mit x86-64 ist das Programm geprüft, unter Windows nur der Start; macOS und Linux mit ARM sind noch ungeprüft.
+Fertige Programme gibt es für Windows, macOS (Apple-Chip und Intel) und Linux (x86-64 und ARM). Geprüft ist das Programm unter Linux mit x86-64 und unter Windows 11; macOS und Linux mit ARM sind noch ungeprüft.
 
 Betreiber müssen nichts tun.

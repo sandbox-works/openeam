@@ -17,7 +17,7 @@ Ready-made programs are on the [Releases](https://github.com/sandbox-works/opene
 
 | Computer | Archive ends with | Checked |
 |---|---|---|
-| Windows | `windows-amd64.zip` | building and starting |
+| Windows | `windows-amd64.zip` | yes (Windows 11) |
 | Mac with Apple chip | `darwin-arm64.zip` | not yet |
 | Mac with Intel processor | `darwin-amd64.zip` | not yet |
 | Linux | `linux-amd64.tar.gz` | yes |
@@ -28,9 +28,9 @@ Each archive contains the program, short start instructions (`README.txt`, `LIES
 ## Starting
 
 1. Extract the archive into a folder of its own and start the program in it: on Windows and macOS with a double-click, on Linux in a terminal with `./openeam-linux-amd64`. Windows and macOS show a warning the first time because the program is not signed; what to do then is described for each system in [Getting started](docs/en/user-guide/getting-started.md#1-starting-the-program).
-2. The program window shows `… OpenEAM … läuft auf http://127.0.0.1:8080 …` (‘is running at’; the messages in this window are always in German) and at the first start a setup code, for example `Einrichtungscode für den ersten Verwalter: 4821-7730`.
+2. At the top of the program window you see the address for the browser (`Im Browser öffnen`) and, at the first start, a setup code, for example `Einrichtungscode:   4821-7730`. Technical messages follow below. The messages in this window are always in German.
 3. Open `http://127.0.0.1:8080` in the browser and, on the page ‘Set up the first administrator’, enter the code, a user name and a password with at least 12 characters.
-4. To stop the program, press Ctrl+C in the program window.
+4. To stop the program, close the program window or press Ctrl+C in it.
 
 Started like this, OpenEAM can only be reached from your own computer. The data is in `data/openeam.db` next to the program file.
 

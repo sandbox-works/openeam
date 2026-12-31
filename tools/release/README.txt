@@ -14,8 +14,13 @@ STARTING
    opened archive.
 2. In the extracted folder, double-click {{.program}}.
 3. If Windows shows "Windows protected your PC": click "More info" and then
-   "Run anyway". The message appears because the program is not signed.
+   "Run anyway". The message appears only the first time, because the
+   program is not signed. The Windows firewall normally does not ask. If it
+   does, refuse: OpenEAM needs no access from outside.
 {{- else if eq .os "darwin" -}}
+These steps follow the information from Apple; we have not tried them
+ourselves.
+
 1. Extract the archive (double-click) and put the folder in a permanent
    place, for example under "Documents".
 2. Double-click {{.program}}. macOS blocks the program the first
@@ -29,14 +34,15 @@ STARTING
 2. Open a terminal in the extracted folder.
 3. Enter: ./{{.program}}
 {{- end}}
-4. At the first start, the program window shows a setup code, for example
-   "Einrichtungscode für den ersten Verwalter: 4821-7730" (setup code for the
-   first administrator; the messages in this window are always in German).
+4. The top of the program window shows the address for the browser ("Im
+   Browser öffnen") and, at the first start, a setup code, for example
+   "Einrichtungscode:   4821-7730". The messages in this window are always in
+   German. You can ignore the technical messages below.
 5. Open http://127.0.0.1:8080 in the browser. Enter the code and choose a
    user name and a password with at least 12 characters.
 
-Leave the program window open while you work. To stop the program, press
-Ctrl+C in this window{{if eq .os "darwin"}} (the Control key, not Command){{end}}.
+Leave the program window open while you work. To stop the program,
+close the window or press Ctrl+C in it{{if eq .os "darwin"}} (the Control key, not Command){{end}}.
 
 
 FIRST STEPS WITH NORDWIND

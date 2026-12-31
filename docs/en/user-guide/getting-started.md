@@ -35,17 +35,21 @@ If you prefer to build the program yourself, the commands are in the [README](..
 
 ## 1. Starting the program
 
-The start has been checked on Linux (x86-64), building and starting on Windows. Nobody has started the program on a Mac or on Linux with ARM yet; the steps for the warnings of Windows and macOS follow the descriptions by Microsoft and Apple.
+The program has been checked on Windows 11 and on Linux (x86-64). Nobody has started it on a Mac or on Linux with ARM yet.
 
 ### Windows
 
 1. Right-click the archive, choose **Extract All** and give a permanent folder, for example under ‘Documents’. Do not start the program from inside the opened archive.
 2. In the extracted folder, double-click `openeam-windows-amd64.exe`.
-3. If ‘Windows protected your PC’ appears (SmartScreen), click **More info** and then **Run anyway**. The message appears because the program is not signed.
+3. If ‘Windows protected your PC’ appears (SmartScreen), click **More info** and then **Run anyway**. The message appears only the first time, because the program is not signed.
+
+The Windows firewall normally does not ask, because OpenEAM started like this can only be reached from your own computer (`127.0.0.1`). If it does ask, refuse: OpenEAM needs no access from outside.
 
 On computers managed by a company, ‘Run anyway’ may be missing; then only your own IT department can help.
 
 ### macOS
+
+These steps follow the information from Apple; we have not tried them ourselves.
 
 1. Extract the archive with a double-click and put the folder in a permanent place, for example under ‘Documents’.
 2. Double-click the program. macOS (Gatekeeper) blocks it the first time because it is not signed. Close the message; do not move the program to the Bin.
@@ -58,10 +62,23 @@ On computers managed by a company, ‘Run anyway’ may be missing; then only yo
 
 ### Then, on every system
 
-1. The program window shows a few lines, among them `… msg="OpenEAM … läuft auf http://127.0.0.1:8080 (Daten: …, Schemastand …)" …` (‘OpenEAM … is running at …’; the messages in this window are always in German) and `… Einrichtungscode für den ersten Verwalter: 4821-7730 …` (‘setup code for the first administrator’). You need the code in a moment; it is different at every start.
+1. At the top of the program window you see (the messages in this window are always in German):
+
+   ```
+   OpenEAM … läuft.
+
+     Im Browser öffnen:  http://127.0.0.1:8080
+     Einrichtungscode:   4821-7730 (für das erste Konto)
+     Ihre Daten:         …
+     Beenden:            dieses Fenster schließen oder Strg+C drücken
+
+   Es folgen technische Meldungen.
+   ```
+
+   These are the address to open in the browser, the setup code for the first account, the place of your data and how to stop the program. You need the code in a moment. It is different at every start and no longer appears once there is an account. You can ignore the technical messages below.
 2. Open `http://127.0.0.1:8080` in the browser. Leave the program window open while you work.
 
-Next to the program file, the program creates the folder `data` with the database `openeam.db`. Every change is saved at once. To stop the program, press Ctrl+C in the program window (on a Mac also the Control key).
+Next to the program file, the program creates the folder `data` with the database `openeam.db`. Every change is saved at once. To stop the program, close the program window or press Ctrl+C in it (on a Mac also the Control key).
 
 ## 2. Setting up the first administrator
 

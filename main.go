@@ -202,6 +202,9 @@ func main() {
 		scheme = "https"
 	}
 	schema, _ := repo.SchemaVersion()
+	if showWelcome(cfg, isTerminal(os.Stderr)) {
+		fmt.Fprint(os.Stderr, welcome(sv.Version, scheme+"://"+*addr, code, *data))
+	}
 	oplog.Start.Log("version", sv.Version, "schema", schema, "url", scheme+"://"+*addr, "data", *data)
 	if len(proxies) > 0 {
 		oplog.BehindProxy.Log("proxies", cfg.proxy)
@@ -253,6 +256,33 @@ func main() {
 	}
 	running.Close()
 	oplog.Stopped.Log()
+}
+
+// isTerminal says whether f is a window in which somebody reads, not a file,
+// a pipe or the log of a service.
+func isTerminal(f *os.File) bool {
+	info, err := f.Stat()
+	return err == nil && info.Mode()&os.ModeCharDevice != 0
+}
+
+// showWelcome says whether the start prints the welcome lines: only in a
+// terminal, in the text format and for the own computer. With HTTPS or behind
+// a web server the address for the browser is another one, and whoever sets
+// that up reads the operations log.
+func showWelcome(cfg *config, terminal bool) bool {
+	return terminal && cfg.logFormat == "text" && cfg.tlsCert == "" && cfg.proxy == ""
+}
+
+// welcome returns the plain lines above the operations log for people who
+// start the program with a double-click: address, setup code (empty once
+// there is an account), place of the data and how to stop.
+func welcome(version, url, code, data string) string {
+	lines := []string{"", startText("cli.welcome.running", "version", version), "", startText("cli.welcome.open", "url", url)}
+	if code != "" {
+		lines = append(lines, startText("cli.welcome.code", "code", code))
+	}
+	lines = append(lines, startText("cli.welcome.data", "path", data), startText("cli.welcome.stop"), "", startText("cli.welcome.log"), "", "")
+	return strings.Join(lines, "\n")
 }
 
 // output writes the lines of the start: as events in the operations log

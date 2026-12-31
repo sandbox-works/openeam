@@ -1873,7 +1873,9 @@ async function suggestNewKey() {
   try {
     const r = await api('/api/manual/suggest-key?type=' + encodeURIComponent(NEW.type));
     if (!NEW.keyEdited) NEW.key = r.key;
-  } catch (_) { /* the suggestion is only a help */ }
+  } catch (_) { // the suggestion is only a help; never keep the one for another type
+    if (!NEW.keyEdited) NEW.key = '';
+  }
 }
 
 async function openCreate(affects = '', effect = null) {
@@ -1889,7 +1891,7 @@ function renderCreate() {
   const err = f => (NEW.field === f && NEW.err) ? h('p', { class: 'field-err', role: 'alert', text: NEW.err }) : null;
   const typeSel = h('select', { id: 'new-type', onchange: async ev => { NEW.type = ev.target.value; await suggestNewKey(); renderCreate(); } },
     S.types.map(el => h('option', { value: el.id, text: el.label, selected: el.id === NEW.type })));
-  const keyIn = h('input', { id: 'new-key', type: 'text', value: NEW.key, oninput: ev => { NEW.key = ev.target.value; NEW.keyEdited = true; } });
+  const keyIn = h('input', { id: 'new-key', type: 'text', value: NEW.key, oninput: ev => { NEW.key = ev.target.value; NEW.keyEdited = NEW.key.trim() !== ''; } });
   const nameIn = h('input', { id: 'new-name', type: 'text', value: NEW.name, oninput: ev => { NEW.name = ev.target.value; } });
   const isInit = NEW.type === K.type.initiative;
   const fieldIn = a => {

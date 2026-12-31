@@ -126,3 +126,40 @@ func TestSetupCodeLine(t *testing.T) {
 		t.Errorf("json %v", line)
 	}
 }
+
+// TestWindowsPaths: the text format shows Windows paths with single
+// backslashes, in the message and in the fields, with and without spaces;
+// quotes and line breaks stay escaped. The JSON format is ordinary JSON.
+func TestWindowsPaths(t *testing.T) {
+	defer oplog.Setup(os.Stderr, "text")
+	var b bytes.Buffer
+	for _, p := range []string{`C:\Users\max\openeam\data\openeam.db`, `C:\Users\Max Muster\new\data\openeam.db`, `\\server\share\openeam.db`, `\\server\my share\openeam.db`} {
+		b.Reset()
+		oplog.Setup(&b, "text")
+		oplog.Start.Log("version", "1.2.3", "schema", 14, "url", "http://127.0.0.1:8080", "data", p)
+		s := b.String()
+		field := "data=" + p
+		if strings.Contains(p, " ") {
+			field = `data="` + p + `"`
+		}
+		if !strings.Contains(s, "(Daten: "+p+", ") || !strings.HasSuffix(s, " "+field+"\n") || strings.Count(s, "\n") != 1 {
+			t.Errorf("text %q", s)
+		}
+		b.Reset()
+		oplog.Setup(&b, "json")
+		oplog.Start.Log("version", "1.2.3", "schema", 14, "url", "http://127.0.0.1:8080", "data", p)
+		var line map[string]any
+		if err := json.Unmarshal(b.Bytes(), &line); err != nil {
+			t.Fatalf("%v: %s", err, b.String())
+		}
+		if msg, _ := line["msg"].(string); line["data"] != p || !strings.Contains(msg, p) {
+			t.Errorf("json %v", line)
+		}
+	}
+	b.Reset()
+	oplog.Setup(&b, "text")
+	oplog.HTTPServer.Log("error", "a \"b\"\nc\\\" event=d")
+	if s := b.String(); strings.Count(s, "\n") != 1 || !strings.Contains(s, `a \"b\"\nc`) {
+		t.Errorf("escapes %q", s)
+	}
+}

@@ -15,8 +15,13 @@ STARTEN
 2. Im entpackten Ordner {{.program}} doppelt anklicken.
 3. Meldet Windows "Der Computer wurde durch Windows geschützt": auf "Weitere
    Informationen" und dann auf "Trotzdem ausführen" klicken. Die Meldung
-   kommt, weil das Programm nicht signiert ist.
+   kommt nur beim ersten Mal, weil das Programm nicht signiert ist.
+   Die Windows-Firewall fragt normalerweise nicht nach. Fragt sie doch,
+   ablehnen: OpenEAM braucht keinen Zugriff von außen.
 {{- else if eq .os "darwin" -}}
+Diese Schritte folgen den Angaben von Apple; wir haben sie nicht selbst
+ausprobiert.
+
 1. Das Archiv entpacken (Doppelklick) und den Ordner an einen festen Platz
    legen, zum Beispiel unter "Dokumente".
 2. {{.program}} doppelt anklicken. macOS blockiert das Programm
@@ -31,13 +36,14 @@ STARTEN
 2. Ein Terminal im entpackten Ordner öffnen.
 3. Eingeben: ./{{.program}}
 {{- end}}
-4. Im Fenster des Programms steht beim ersten Start ein Einrichtungscode, zum
-   Beispiel "Einrichtungscode für den ersten Verwalter: 4821-7730".
+4. Oben im Fenster des Programms stehen die Adresse für den Browser und beim
+   ersten Start ein Einrichtungscode, zum Beispiel "Einrichtungscode:
+   4821-7730". Die technischen Meldungen darunter kann man übergehen.
 5. Im Browser http://127.0.0.1:8080 öffnen. Den Code eingeben, einen
    Benutzernamen und ein Passwort mit mindestens 12 Zeichen wählen.
 
-Das Fenster des Programms offen lassen, solange Sie arbeiten. Beenden mit
-Strg+C in diesem Fenster{{if eq .os "darwin"}} (Taste Control, nicht Command){{end}}.
+Das Fenster des Programms offen lassen, solange Sie arbeiten. Zum Beenden
+das Fenster schließen oder darin Strg+C drücken{{if eq .os "darwin"}} (Taste Control, nicht Command){{end}}.
 
 
 ERSTE SCHRITTE MIT NORDWIND

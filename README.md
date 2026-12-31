@@ -17,7 +17,7 @@ Fertige Programme liegen auf der Seite [Releases](https://github.com/sandbox-wor
 
 | Rechner | Archiv endet auf | Geprüft |
 |---|---|---|
-| Windows | `windows-amd64.zip` | Bau und Start |
+| Windows | `windows-amd64.zip` | ja (Windows 11) |
 | Mac mit Apple-Chip | `darwin-arm64.zip` | noch nicht |
 | Mac mit Intel-Prozessor | `darwin-amd64.zip` | noch nicht |
 | Linux | `linux-amd64.tar.gz` | ja |
@@ -28,9 +28,9 @@ Jedes Archiv enthält das Programm, eine kurze Startanleitung (`LIESMICH.txt`, `
 ## Starten
 
 1. Das Archiv in einen eigenen Ordner entpacken und das Programm darin starten: unter Windows und macOS mit einem Doppelklick, unter Linux im Terminal mit `./openeam-linux-amd64`. Windows und macOS warnen beim ersten Mal, weil das Programm nicht signiert ist; was dann zu tun ist, steht je System unter [Erste Schritte](docs/anleitung/erste-schritte.md#1-programm-starten).
-2. Das Fenster des Programms zeigt `… OpenEAM … läuft auf http://127.0.0.1:8080 …` und beim ersten Start einen Einrichtungscode, etwa `Einrichtungscode für den ersten Verwalter: 4821-7730`.
+2. Oben im Fenster des Programms stehen die Adresse für den Browser und beim ersten Start ein Einrichtungscode, etwa `Einrichtungscode:   4821-7730`. Darunter folgen technische Meldungen.
 3. Im Browser `http://127.0.0.1:8080` öffnen, auf der Seite „Ersten Verwalter einrichten“ den Code, einen Benutzernamen und ein Passwort mit mindestens 12 Zeichen eingeben.
-4. Zum Beenden im Fenster des Programms Strg+C drücken.
+4. Zum Beenden das Fenster des Programms schließen oder darin Strg+C drücken.
 
 So gestartet ist OpenEAM nur auf dem eigenen Rechner erreichbar. Die Daten liegen in `data/openeam.db` neben der Programmdatei.
 

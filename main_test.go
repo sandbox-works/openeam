@@ -280,3 +280,47 @@ func TestDatabaseFileName(t *testing.T) {
 		}
 	}
 }
+
+// TestWelcome: the plain lines at the start name the address, the data, how
+// to stop and, only without an account, the setup code; they appear only in a
+// terminal, in the text format and for the own computer.
+func TestWelcome(t *testing.T) {
+	const url, code, data = "http://127.0.0.1:8080", "4821-7730", `C:\Users\Max Muster\openeam\data\openeam.db`
+	first := welcome("1.2.3", url, code, data)
+	for _, w := range []string{"OpenEAM 1.2.3 läuft.", url, code, data, "Strg+C"} {
+		if !strings.Contains(first, w) {
+			t.Errorf("first start without %q:\n%s", w, first)
+		}
+	}
+	later := welcome("1.2.3", url, "", data)
+	if strings.Contains(later, "Einrichtungscode") || !strings.Contains(later, url) {
+		t.Errorf("later start:\n%s", later)
+	}
+	if !strings.HasSuffix(first, "\n\n") {
+		t.Errorf("the log does not start on a line of its own: %q", first)
+	}
+	for _, c := range []struct {
+		name     string
+		cfg      config
+		terminal bool
+		want     bool
+	}{
+		{"terminal", config{logFormat: "text"}, true, true},
+		{"service, file, container", config{logFormat: "text"}, false, false},
+		{"json", config{logFormat: "json"}, true, false},
+		{"https", config{logFormat: "text", tlsCert: "a.crt"}, true, false},
+		{"behind a web server", config{logFormat: "text", proxy: "127.0.0.1"}, true, false},
+	} {
+		if got := showWelcome(&c.cfg, c.terminal); got != c.want {
+			t.Errorf("%s: %v, want %v", c.name, got, c.want)
+		}
+	}
+	f, err := os.Create(filepath.Join(t.TempDir(), "log.txt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	if isTerminal(f) {
+		t.Error("a file counts as a terminal")
+	}
+}

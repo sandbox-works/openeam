@@ -118,7 +118,37 @@ func newLogger(w io.Writer, format string) *slog.Logger {
 	if format == "json" {
 		return slog.New(slog.NewJSONHandler(w, nil))
 	}
-	return slog.New(slog.NewTextHandler(w, nil))
+	return slog.New(slog.NewTextHandler(plainPaths{w}, nil))
+}
+
+// plainPaths writes the lines of the text format with single backslashes, so
+// that people can read and copy Windows paths. Only a doubled backslash
+// inside quotes changes; quotes and line breaks stay escaped, so an event
+// stays one line. Tools read the JSON format.
+type plainPaths struct{ w io.Writer }
+
+func (p plainPaths) Write(line []byte) (int, error) {
+	out := make([]byte, 0, len(line))
+	quoted := false
+	for i := 0; i < len(line); i++ {
+		c := line[i]
+		if quoted && c == '\\' && i+1 < len(line) { // an escape: always two characters
+			i++
+			if line[i] != '\\' {
+				out = append(out, c)
+			}
+			out = append(out, line[i])
+			continue
+		}
+		if c == '"' {
+			quoted = !quoted
+		}
+		out = append(out, c)
+	}
+	if _, err := p.w.Write(out); err != nil {
+		return 0, err
+	}
+	return len(line), nil
 }
 
 // Setup sets where the operations log goes and in which format ("text" or
