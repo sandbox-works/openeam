@@ -221,7 +221,7 @@ Wer das Passwort vergessen hat, nutzt den Notweg unter [Häufige Probleme](fehle
 
 | | Leser | Pfleger | Architekt | Administrator |
 |---|:-:|:-:|:-:|:-:|
-| Landkarte, Roadmap, Lücken, Abhängigkeiten ansehen | ✓ | ✓ | ✓ | ✓ |
+| Landkarte, Roadmap, Lücken, Portfolio, Abhängigkeiten ansehen | ✓ | ✓ | ✓ | ✓ |
 | Felder ändern, Beziehungen anlegen und löschen | – | nur eigene Elemente | ✓ | ✓ |
 | Elemente anlegen und löschen | – | – | ✓ | ✓ |
 | Portfolio-Entscheidung einer Anwendung setzen, auch beim Import | – | – | – | ✓ |

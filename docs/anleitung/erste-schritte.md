@@ -123,6 +123,14 @@ Wie Werte aus mehreren Quellen zusammenkommen, steht unter [Daten pflegen und im
 2. Das Vorhaben **Einführung neues ERP** läuft vom 01.01.2027 bis 31.12.2027. Unter dem Namen steht, was es betrifft, unter anderem „löst ab: ProFab ERP“.
 3. Unter dem Namen auf **Zielbild zum Ende** klicken. Die Landkarte zeigt die Landschaft zum 31.12.2027: ProFab ERP ist dort nicht mehr dabei.
 
+## 7. Das Portfolio ansehen
+
+1. Oben auf **Portfolio** klicken und unter „Ansicht“ wieder „Ist-Stand heute“ wählen; das Zielbild aus dem vorigen Schritt gilt auch hier.
+2. Die Matrix ordnet die neun Anwendungen nach Fachlichem Wert und Technischer Qualität in vier Felder: migrieren, investieren, eliminieren und tolerieren. Die vier Felder folgen dem verbreiteten TIME-Modell (Tolerate, Invest, Migrate, Eliminate).
+3. Im Feld „eliminieren“ auf **TravelEasy Reisekosten** klicken. Im Seitenfenster stehen unter **Portfolio** die beiden Bewertungen, die Entscheidung mit Begründung und der Vorschlag des Programms. Das ⚠ auf der Kachel heißt hier: Noch kein Vorhaben setzt die Entscheidung um.
+
+Das ganze Beispiel steht unter [Portfolio](landkarte-und-roadmap.md#portfolio).
+
 ## Schreibweise von Datumsfeldern
 
 In welcher Form ein Datumsfeld zum Ausfüllen erscheint (31.12.2027, 31/12/2027 oder 12/31/2027), bestimmt der Browser nach seiner Sprache oder nach der Region des Betriebssystems, nicht OpenEAM und nicht die Sprache der Oberfläche. Gespeichert wird immer dieselbe eindeutige Form JJJJ-MM-TT, etwa 2027-12-31; am Wert ändert die Anzeige nichts. Umstellen lässt sie sich hier:
@@ -134,7 +142,7 @@ In welcher Form ein Datumsfeld zum Ausfüllen erscheint (31.12.2027, 31/12/2027 
 ## Wie es weitergeht
 
 - [Grundbegriffe](grundbegriffe.md): Schichten, Elemente, Beziehungen, Vorhaben, mit einem kleinen Glossar.
-- [Landkarte und Roadmap](landkarte-und-roadmap.md): Landkarte, Zielbild, Roadmap, Lückenanalyse und Abhängigkeiten.
+- [Landkarte und Roadmap](landkarte-und-roadmap.md): Landkarte, Zielbild, Roadmap, Lückenanalyse, Portfolio und Abhängigkeiten.
 - [Daten pflegen und importieren](daten-pflegen-und-importieren.md): eigene Daten mit einer Importvorlage, Pflege von Hand.
 - [Betrieb](betrieb.md): Startoptionen, Betrieb im Netz und im Container, Konten, Sicherung.
 - [Fehlersuche](fehlersuche.md): häufige Probleme und was noch nicht geht.

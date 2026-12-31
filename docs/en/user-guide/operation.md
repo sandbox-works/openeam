@@ -221,7 +221,7 @@ If you have forgotten your password, use the emergency route under [Common probl
 
 | | Reader | Maintainer | Architect | Administrator |
 |---|:-:|:-:|:-:|:-:|
-| View map, roadmap, gaps, dependencies | ✓ | ✓ | ✓ | ✓ |
+| View map, roadmap, gaps, portfolio, dependencies | ✓ | ✓ | ✓ | ✓ |
 | Change fields, create and delete relationships | – | own elements only | ✓ | ✓ |
 | Create and delete elements | – | – | ✓ | ✓ |
 | Set the portfolio decision of an application, also on import | – | – | – | ✓ |

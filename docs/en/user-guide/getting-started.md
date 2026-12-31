@@ -123,6 +123,14 @@ How values from several sources come together is in [Maintaining and importing d
 2. The initiative **New ERP introduction** runs from 01/01/2027 to 31/12/2027. Below the name you see what it affects, among other things ‘replaces: ProFab ERP’.
 3. Click **Target state at end** below the name. The map shows the landscape on 31/12/2027: ProFab ERP is no longer part of it.
 
+## 7. Looking at the portfolio
+
+1. Click **Portfolio** at the top and choose ‘Current state today’ again under ‘View’; the target state from the previous step applies here as well.
+2. The matrix arranges the nine applications by Business value and Technical quality in four fields: migrate, invest, eliminate and tolerate. The four fields follow the widely used TIME model (Tolerate, Invest, Migrate, Eliminate).
+3. In the field ‘eliminate’, click **TravelEasy Expenses**. In the side panel, under **Portfolio**, you see the two ratings, the decision with its rationale and the suggestion of the program. The ⚠ on the tile means here: no initiative implements the decision yet.
+
+The whole example is under [Portfolio](map-and-roadmap.md#portfolio).
+
 ## How date fields are written
 
 The form in which a date field appears for filling in (31.12.2027, 31/12/2027 or 12/31/2027) is decided by the browser, following its language or the region of the operating system, not by OpenEAM and not by the language of the user interface. What is saved is always the same unambiguous form YYYY-MM-DD, for example 2027-12-31; the display does not change the value. You can change it here:
@@ -134,7 +142,7 @@ The form in which a date field appears for filling in (31.12.2027, 31/12/2027 or
 ## What comes next
 
 - [Concepts](concepts.md): layers, elements, relationships, initiatives, with a short glossary.
-- [Map and roadmap](map-and-roadmap.md): map, target state, roadmap, gap analysis and dependencies.
+- [Map and roadmap](map-and-roadmap.md): map, target state, roadmap, gap analysis, portfolio and dependencies.
 - [Maintaining and importing data](maintaining-and-importing-data.md): your own data with an import template, maintaining by hand.
 - [Operation](operation.md): start options, running on the network and in a container, accounts, backups.
 - [Troubleshooting](troubleshooting.md): common problems and what does not work yet.

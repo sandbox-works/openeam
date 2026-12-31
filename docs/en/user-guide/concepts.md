@@ -242,12 +242,13 @@ The most important terms, as they appear in the user interface:
 - **Capability:** something the company must be able to do, whatever application it uses, for example ‘Order processing’.
 - **Application:** software that people work with, for example an ERP system.
 - **IT system:** servers, databases and platforms on which applications run. **Hardware:** the devices underneath.
-- **Organization unit:** a part of the company, for example Sales. **Stakeholder:** a person or group with **concerns** about goals, capabilities or initiatives.
+- **Organization unit:** a part of the company, for example Sales. **Stakeholder:** a person or group with **concerns** about goals or drivers.
 - **Lifecycle status:** Planned, Active, Phasing out or Retired.
 - **Initiative:** a planned change with start, end and status. What it affects is given by the relationship ‘affects’ with its **effect** (new, changes, replaces, retires).
 - **Current state today:** the landscape as it is in the data. **Target state on a date:** the landscape on a chosen day, after the initiatives up to then have taken effect. A **plan state** is a reference date with a name.
 - **Roadmap:** the initiatives as bars on a time axis.
 - **Gap:** something the gap analysis reports as missing or risky, for example an application without a relationship or a support that ends soon. **Action needed** sums this up for one element.
+- **Portfolio:** the applications, arranged by **Business value** and **Technical quality** (1 to 4 each) in four fields: tolerate, invest, migrate, eliminate. The four fields follow the widely used TIME model (Tolerate, Invest, Migrate, Eliminate). From the two numbers the program calculates a **suggestion**; an administrator enters the **portfolio decision** (see ‘[Portfolio](map-and-roadmap.md#portfolio)’).
 - **Criticality**, **protection requirement**, **deployment model:** how important an element is, how much protection its data needs and where it is run; the program calculates protection requirement and deployment model.
 - **Source** and **priority:** where a value comes from (a file, a delivery through the API or ‘manual’) and which source applies when values contradict each other. Differing values are called **conflicts**.
 - **Maintainers:** accounts with the role Maintainer that may only change certain elements.

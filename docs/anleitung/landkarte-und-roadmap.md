@@ -368,7 +368,7 @@ Die Seite **Portfolio** ordnet die Anwendungen nach Fachlichem Wert und Technisc
 
 ### Matrix, Liste und Filter
 
-**Die Matrix** hat vier Felder: „migrieren“ (Wert hoch, Qualität niedrig), „investieren“ (beides hoch), „eliminieren“ (beides niedrig) und „tolerieren“ (Wert niedrig, Qualität hoch). Jedes Feld ist noch einmal nach den einzelnen Stufen geteilt.
+**Die Matrix** hat vier Felder: „migrieren“ (Wert hoch, Qualität niedrig), „investieren“ (beides hoch), „eliminieren“ (beides niedrig) und „tolerieren“ (Wert niedrig, Qualität hoch). Die vier Felder folgen dem verbreiteten TIME-Modell (Tolerate, Invest, Migrate, Eliminate). Jedes Feld ist noch einmal nach den einzelnen Stufen geteilt.
 
 - Eine Kachel mit **durchgezogenem Rand** hat eine eingetragene Entscheidung, eine mit **gestricheltem Rand** nur den Vorschlag des Programms.
 - Der Ort der Kachel folgt immer den beiden Bewertungen, die Farbe der Entscheidung. Weicht sie vom Vorschlag ab, steht sie zusätzlich auf der Kachel, bei Nordwind zum Beispiel „→ eliminieren“ bei ArchivPro.

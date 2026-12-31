@@ -187,7 +187,7 @@ A **plan state** is a reference date with a name, for example ‘End 2027’ on 
 - **Name:** required and unique, ignoring upper and lower case and spaces; so ‘end 2027’ is not possible if ‘End 2027’ already exists. The message appears directly below the field, as does one for a missing reference date. Several plan states on the same day are allowed, and so is a reference date in the past.
 - **Compare from:** in the view ‘Changes by reference date’, the list **Compare from** to the left of the reference date offers ‘today’ (the default) and the plan states. If you choose a plan state there, the map compares the target state on its reference date with the target state on the reference date on the right; the reference date itself stays as it is. The box names both sides with name and date, for example ‘Changes between plan state ‘Mid 2027’ (30/06/2027) and plan state ‘End 2027’ (31/12/2027):’. If both sides have the same reference date, the box says that there are no changes.
 - **Deleted while chosen:** if someone else deletes a plan state you have chosen, the reference date stays, and the list shows ‘freely chosen date’ the next time the page loads, without an error message. If it was chosen under ‘Compare from’, that list shows ‘today’ again afterwards.
-- Creating, changing and deleting are recorded in the audit log, a change with the old and the new value. Through the interface, plan states can only be read (`/api/v1/plans`, see [API](api.md)). ‘Delete all data’ deletes them as well.
+- Creating, changing and deleting are recorded in the audit log, a change with the old and the new value. Through the API, plan states can only be read (`/api/v1/plans`, see [API](api.md)). ‘Delete all data’ deletes them as well.
 
 **Example Nordwind:** as an architect, choose ‘Target state on a date’, then the initiative ‘New ERP introduction (31/12/2027)’ under ‘Target state after …’, then ‘Plan states …’ and ‘Keep the current reference date as a plan state’. Change the name to ‘End 2027’ and save. The list now shows ‘End 2027 (31/12/2027)’, and the box starts with ‘Target state for plan state ‘End 2027’ (31/12/2027):’ and, as in the example above, reports ProFab ERP, ArchivPro (legacy system), Server plant 1 and Server plant 2 as removed.
 
@@ -368,7 +368,7 @@ The page **Portfolio** arranges the applications by Business value and Technical
 
 ### Matrix, list and filters
 
-**The matrix** has four fields: ‘migrate’ (value high, quality low), ‘invest’ (both high), ‘eliminate’ (both low) and ‘tolerate’ (value low, quality high). Each field is divided once more by the individual steps.
+**The matrix** has four fields: ‘migrate’ (value high, quality low), ‘invest’ (both high), ‘eliminate’ (both low) and ‘tolerate’ (value low, quality high). The four fields follow the widely used TIME model (Tolerate, Invest, Migrate, Eliminate). Each field is divided once more by the individual steps.
 
 - A tile with a **solid border** has a decision entered, one with a **dashed border** only the program’s suggestion.
 - The place of the tile always follows the two ratings, the colour follows the decision. If the decision differs from the suggestion, it is also written on the tile, at Nordwind for example ‘→ eliminate’ for ArchivPro.

@@ -54,7 +54,8 @@ Die Beispieldaten der erfundenen Firma Nordwind Maschinenbau GmbH liegen bei: im
 2. die Beispieldaten einlesen (41 Elemente, 69 Beziehungen),
 3. die Landkarte ansehen,
 4. ein Element ändern,
-5. ein Vorhaben in der Roadmap ansehen und sein Zielbild öffnen.
+5. ein Vorhaben in der Roadmap ansehen und sein Zielbild öffnen,
+6. das Portfolio der Anwendungen ansehen.
 
 ## Eigene Daten
 

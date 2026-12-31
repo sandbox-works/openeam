@@ -242,12 +242,13 @@ Die wichtigsten Begriffe, so wie sie in der Oberfläche stehen:
 - **Fähigkeit:** etwas, das das Unternehmen können muss, unabhängig davon, mit welcher Anwendung, etwa „Auftragsabwicklung“.
 - **Anwendung** (Anwendungssystem): Software, mit der Menschen arbeiten, etwa ein ERP-System.
 - **IT-System:** Server, Datenbanken und Plattformen, auf denen Anwendungen laufen. **Hardware:** die Geräte darunter.
-- **Organisationseinheit:** ein Teil des Unternehmens, etwa der Vertrieb. **Stakeholder:** eine Person oder Gruppe mit **Anliegen** an Ziele, Fähigkeiten oder Vorhaben.
+- **Organisationseinheit:** ein Teil des Unternehmens, etwa der Vertrieb. **Stakeholder:** eine Person oder Gruppe mit **Anliegen** an Ziele oder Treiber.
 - **Lebenszyklusstatus:** In Planung, Aktiv, Auslaufend oder Außer Betrieb.
 - **Vorhaben:** eine geplante Veränderung mit Beginn, Ende und Status. Was es betrifft, sagt die Beziehung „betrifft“ mit ihrer **Wirkung** (neu, ändert, löst ab, außer Betrieb).
 - **Ist-Stand heute:** die Landschaft, wie sie in den Daten steht. **Zielbild zum Stichtag:** die Landschaft an einem gewählten Tag, nachdem die Vorhaben bis dahin gewirkt haben. Ein **Planstand** ist ein Stichtag mit Namen.
 - **Roadmap:** die Vorhaben als Balken auf einer Zeitachse.
 - **Lücke:** etwas, das die Lückenanalyse als fehlend oder riskant meldet, etwa eine Anwendung ohne Beziehung oder ein Support, der bald endet. **Handlungsbedarf** fasst das für ein Element zusammen.
+- **Portfolio:** die Anwendungen, geordnet nach **Fachlichem Wert** und **Technischer Qualität** (je 1 bis 4) in vier Felder: tolerieren, investieren, migrieren, eliminieren. Die vier Felder folgen dem verbreiteten TIME-Modell (Tolerate, Invest, Migrate, Eliminate). Aus den beiden Zahlen rechnet das Programm einen **Vorschlag**; die **Portfolio-Entscheidung** trägt ein Administrator ein (siehe „[Portfolio](landkarte-und-roadmap.md#portfolio)“).
 - **Kritikalität**, **Schutzbedarf**, **Betriebsart:** wie wichtig ein Element ist, wie schutzbedürftig seine Daten sind und wo es betrieben wird; Schutzbedarf und Betriebsart berechnet das Programm.
 - **Quelle** und **Priorität:** woher ein Wert kommt (eine Datei, eine Lieferung über die Schnittstelle oder „manuell“) und welche Quelle bei Widersprüchen gilt. Abweichende Werte heißen **Konflikte**.
 - **Pflegende Konten:** Konten mit der Rolle Pfleger, die nur bestimmte Elemente ändern dürfen.

@@ -54,7 +54,8 @@ The sample data of the fictitious company Nordwind Maschinenbau GmbH is included
 2. importing the sample data (41 elements, 69 relationships),
 3. looking at the map,
 4. changing an element,
-5. looking at an initiative in the roadmap and opening its target state.
+5. looking at an initiative in the roadmap and opening its target state,
+6. looking at the portfolio of the applications.
 
 ## Your own data
 
