@@ -4,12 +4,24 @@
 
 OpenEAM ist ein schlankes Werkzeug für die Unternehmensarchitektur (Enterprise Architecture) kleiner und mittlerer Unternehmen. Es zeigt, welche Ziele ein Unternehmen hat, welche Fähigkeiten es dafür braucht und welche Anwendungen, IT-Systeme und Geräte dahinter stehen, als Landkarte mit ihren Beziehungen. Dazu kommen geplante Vorhaben mit ihrer Roadmap, ein Zielbild zu einem Stichtag und eine Lückenanalyse. Die Daten kommen aus Excel- und CSV-Listen und lassen sich in der Oberfläche pflegen. OpenEAM läuft auf dem eigenen Rechner oder mit HTTPS im Netz, immer mit Anmeldung.
 
+![Landkarte der Beispielfirma Nordwind mit den Schichten Strategie, Fähigkeiten, Anwendungen, IT-Systeme und Hardware](docs/bilder/landkarte-de.png)
+
+*Landkarte: alle Elemente in fünf Schichten, die Farbe zeigt den Lebenszyklus und ⚠ den Handlungsbedarf.*
+
 ## Was OpenEAM ausmacht
 
 - **Klein und schnell gestartet:** eine Programmdatei, keine Installation, keine Administratorrechte. Die Oberfläche läuft im Browser.
 - **Daten bleiben lokal:** Alles steht in einer Datenbankdatei neben dem Programm. OpenEAM baut keine Verbindungen nach außen auf: keine Nutzungsstatistik, keine Suche nach Updates, keine Schriften oder Skripte von fremden Servern. Es läuft auch ohne Internet.
 - **Mit vorhandenen Listen beginnen:** Import aus Excel und CSV, mit Importvorlagen und einer Vorschau vor jeder Übernahme.
 - **Deutsch und Englisch:** Oberfläche, Vorlagen und Anleitung.
+
+![Portfolio der Beispielfirma Nordwind: neun Anwendungen in einer Matrix aus Fachlichem Wert und Technischer Qualität, darunter die Liste](docs/bilder/portfolio-de.png)
+
+*Portfolio: Anwendungen nach Fachlichem Wert und Technischer Qualität, mit der Entscheidung zu investieren, zu tolerieren, zu migrieren oder zu eliminieren.*
+
+![Abhängigkeiten der Anwendung ProFab ERP in vier Stufen über Anwendungen, IT-Systeme und Hardware bis zu den Standorten](docs/bilder/abhaengigkeiten-de.png)
+
+*Abhängigkeiten: wovon ein Element abhängt oder was betroffen ist, wenn es ausfällt, Stufe für Stufe.*
 
 ## Herunterladen
 

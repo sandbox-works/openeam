@@ -4,12 +4,24 @@
 
 OpenEAM is a lean tool for the enterprise architecture of small and medium-sized companies. It shows which goals a company has, which capabilities it needs for them and which applications, IT systems and devices are behind them, as a map with their relationships. On top of that come planned initiatives with their roadmap, a target state on a reference date and a gap analysis. The data comes from Excel and CSV lists and can be maintained in the user interface. OpenEAM runs on your own computer or with HTTPS on the network, always with sign-in.
 
+![Map of the sample company Nordwind with the layers strategy, capabilities, applications, IT systems and hardware](docs/bilder/map-en.png)
+
+*Map: all elements in five layers; the colour shows the lifecycle and ⚠ marks where action is needed.*
+
 ## What makes OpenEAM different
 
 - **Small and quick to start:** one program file, no installation, no administrator rights. The user interface runs in the browser.
 - **Your data stays local:** everything is in one database file next to the program. OpenEAM opens no connections to the outside: no usage statistics, no search for updates, no fonts or scripts from other servers. It also runs without internet.
 - **Start with the lists you have:** import from Excel and CSV, with import templates and a preview before every import.
 - **German and English:** user interface, templates and user guide.
+
+![Portfolio of the sample company Nordwind: nine applications in a matrix of business value and technical quality, with the list below](docs/bilder/portfolio-en.png)
+
+*Portfolio: applications by business value and technical quality, with the decision to invest, tolerate, migrate or eliminate.*
+
+![Dependencies of the application ProFab ERP in four levels, from applications, IT systems and hardware to the locations](docs/bilder/dependencies-en.png)
+
+*Dependencies: what an element depends on, or what is affected if it fails, level by level.*
 
 ## Download
 
