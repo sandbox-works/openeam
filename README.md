@@ -70,26 +70,35 @@ Mehr dazu mit einem kleinen Glossar: [Grundbegriffe](docs/anleitung/grundbegriff
 
 | Option | Umgebungsvariable | Vorgabe | Wozu |
 |---|---|---|---|
-| `-addr` | `EA_ADDR` | `127.0.0.1:8080` | Adresse |
-| `-data` | `EA_DATA` | `data/openeam.db` neben dem Programm | Datenbankdatei |
-| `-tls-cert`, `-tls-key` | `EA_TLS_CERT`, `EA_TLS_KEY` | – | eigenes HTTPS |
-| `-behind-proxy` | `EA_BEHIND_PROXY` | – | hinter einem Webserver |
-| `-backup-keep` | `EA_BACKUP_KEEP` | `14` | automatische (tägliche) Sicherungen, die bleiben; von Hand erstellte und die vor einer Migration löscht das Programm nie |
-| `-log-format` | `EA_LOG_FORMAT` | `text` | Betriebsausgabe als `text` oder `json` (eine Zeile je Ereignis mit Ereignisnamen, siehe „Betriebsausgabe“ unter [Für Kollegen im Netz freigeben](docs/anleitung/betrieb.md#für-kollegen-im-netz-freigeben)) |
-| `-multi-tenant` | `EA_MULTI_TENANT` | `false` | Mandantenbetrieb: mehrere getrennte Landschaften in einer Installation (siehe [Mandantenbetrieb](docs/anleitung/mandantenbetrieb.md#mehrere-mandanten-in-einer-installation-mandantenbetrieb)) |
-| `-reset-password <name>` | – | – | Notweg: neues Startpasswort |
-| `-unlock <name>` | – | – | Notweg: Sperren aufheben |
-| `-backup` | – | – | Sicherung nach `data/backups/`, auch während das Programm läuft |
-| `-restore <Datei>` | – | – | Sicherung prüfen und zurückspielen, nur bei beendetem Programm; die bisherige Datenbank bleibt als `openeam-ersetzt-…` |
-| `-version` | – | – | Version und Schemastand ausgeben |
+| **Betrieb** | | | |
+| `-data` | `EA_DATA` | `data/openeam.db` neben dem Programm | Datenbankdatei, Vorgabe data/openeam.db neben dem Programm |
+| `-addr` | `EA_ADDR` | `127.0.0.1:8080` | Adresse und Port des Servers |
+| `-log-format` | `EA_LOG_FORMAT` | `text` | Betriebsausgabe als text oder json (eine Zeile je Ereignis mit Ereignisnamen, siehe „Betriebsausgabe“ unter [Für Kollegen im Netz freigeben](docs/anleitung/betrieb.md#für-kollegen-im-netz-freigeben)) |
+| `-backup-keep` | `EA_BACKUP_KEEP` | `14` | so viele tägliche Sicherungen bleiben; von Hand erstellte und die vor einer Migration löscht das Programm nie |
+| **HTTPS und Netz** | | | |
+| `-tls-cert` | `EA_TLS_CERT` | – | HTTPS: Zertifikat (PEM) |
+| `-tls-key` | `EA_TLS_KEY` | – | HTTPS: privater Schlüssel (PEM) |
+| `-behind-proxy` | `EA_BEHIND_PROXY` | – | hinter einem Webserver: dessen IP-Adressen |
+| **Mandantenbetrieb** | | | |
+| `-multi-tenant` | `EA_MULTI_TENANT` | `false` | Mandantenbetrieb einschalten: mehrere getrennte Landschaften in einer Installation (siehe [Mandantenbetrieb](docs/anleitung/mandantenbetrieb.md#mehrere-mandanten-in-einer-installation-mandantenbetrieb)) |
+| `-tenant-list` | – | – | Mandanten auflisten; nur mit `-multi-tenant` |
+| `-tenant-create <Name>` | – | – | Mandanten anlegen, leer oder mit `-template` als Kopie einer Vorlage; nur mit `-multi-tenant` |
+| `-template <Datei>` | – | – | Vorlage für `-tenant-create`, aus dem Ordner `templates` neben der Datenbank |
+| `-tenant-member <Nummer>` | – | – | Mitgliedschaft setzen, mit `-user` und `-role`; nur mit `-multi-tenant` |
+| `-user <name>` | – | – | Benutzername für `-tenant-member` |
+| `-role <Rolle>` | – | – | reader, maintainer, architect, admin oder none; Rolle im Mandanten, nur mit `-tenant-member` |
+| **Sicherung** | | | |
+| `-backup` | – | – | Sicherung schreiben und beenden; nach `data/backups/`, auch bei laufendem Programm |
+| `-restore <Datei>` | – | – | Sicherung zurückspielen und beenden; prüft sie vorher, nur bei beendetem Programm; die bisherige Datenbank bleibt als `openeam-ersetzt-…` |
+| **Version und Status** | | | |
+| `-version` | – | – | Version und Schemastand zeigen |
 | `-health` | – | – | Statusabruf des laufenden Programms auf der eigenen Adresse, Rückgabewert 0 oder 1, für den Container |
-| `-tenant-list` | – | – | nur mit `-multi-tenant`: Mandanten zeigen |
-| `-tenant-create <Name>` | – | – | nur mit `-multi-tenant`: Mandanten anlegen, mit `-template <Datei>` als Kopie einer Vorlage |
-| `-template <Datei>` | – | – | nur mit `-tenant-create`: Vorlage aus dem Ordner `templates` neben der Datenbank |
-| `-tenant-member <Nummer>` | – | – | nur mit `-multi-tenant`: Mitgliedschaft setzen, mit `-user <name>` und `-role <Rolle>` (`reader`, `maintainer`, `architect`, `admin`, `none`) |
-| `-user <name>` | – | – | nur mit `-tenant-member`: Benutzername |
-| `-role <Rolle>` | – | – | nur mit `-tenant-member`: Rolle im Mandanten |
-| `-help-all` | – | – | ausführliche Hilfe (kurz mit `-h`) |
+| **Notwege (Programm vorher beenden)** | | | |
+| `-reset-password <name>` | – | – | neues Startpasswort für ein Konto |
+| `-unlock <name>` | – | – | Sperre nach Fehlversuchen aufheben |
+| **Hilfe** | | | |
+| `-h` | – | – | diese kurze Hilfe |
+| `-help-all` | – | – | ausführliche Hilfe mit Beispielen |
 
 Notwege und Aufträge haben keine Umgebungsvariable; sie tun ihre Sache und beenden das Programm. Das laufende Programm hält die Sperrdatei `openeam.db.lock` neben der Datenbank; ein zweiter Start auf derselben Datenbank bricht ab. Welche Version man vor sich hat, zeigt `-version`; was je Version neu ist, steht in [docs/versionen.md](docs/versionen.md). Mehr, auch zum Betrieb im Netz mit HTTPS, hinter einem Webserver und im Container: [Betrieb](docs/anleitung/betrieb.md).
 
@@ -137,6 +146,10 @@ Für eine Version mit Nummer zusätzlich `-ldflags "-X main.version=<Nummer>"`; 
 Wer die Programmdateien oder ein Container-Image weitergibt, gibt LICENSE, NOTICE und [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) mit (Abschnitt „Lizenz“ unten); dort stehen alle eingebundenen Module mit ihren Lizenztexten.
 
 Beispieldaten zum Ausprobieren (alle in `testdata/`): Beispielfirma Nordwind `nordwind-beispieldaten.xlsx`, dazu `nordwind-fachbereiche.xlsx` (nach der Hauptdatei), `nordwind-stakeholder.xlsx` (danach) und die zweite Quelle `quelle-monitoring.csv`; dieselben auf Englisch als `*.en.xlsx` und `quelle-monitoring.en.csv`.
+
+## Entstehung
+
+OpenEAM wurde mit starker Unterstützung durch KI-Werkzeuge entwickelt. Anforderungen, Architektur und Entscheidungen liegen beim Autor; der Code wird mit automatischen Tests und Handtests geprüft. Wie bei jeder Software können Fehler enthalten sein; es gilt der Gewährleistungsausschluss der Lizenz.
 
 ## Lizenz
 

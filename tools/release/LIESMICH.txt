@@ -1,6 +1,8 @@
 OpenEAM {{.version}} – Enterprise Architecture Management
 System: {{.system}}{{if .unchecked}} (auf diesem System noch nicht geprüft){{end}}
 
+OpenEAM wurde mit starker Unterstützung durch KI-Werkzeuge entwickelt.
+
 OpenEAM läuft auf Ihrem Rechner. Es braucht keine Installation und keine
 Administratorrechte. Ihre Daten bleiben in dem Ordner "data" neben dem
 Programm; das Programm baut keine Verbindungen ins Internet auf.

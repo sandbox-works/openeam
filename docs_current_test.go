@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -382,5 +383,59 @@ func TestDocsSectionNames(t *testing.T) {
 	}
 	if found < 5 {
 		t.Fatalf("only %d references by name found; is the search still right?", found)
+	}
+}
+
+// docGroupRowRE: a row of an option table that names a group.
+var docGroupRowRE = regexp.MustCompile(`^\|\s*\*\*(.+?)\*\*\s*(\|\s*)+$`)
+
+// TestDocsOptionTablesLikeHelp: the tables of start options have the groups
+// of the help (helpGroups) in the same order, in each group the same options
+// in the same order, one row each, and every purpose starts with the short
+// text of -h. The text after it may say more.
+func TestDocsOptionTablesLikeHelp(t *testing.T) {
+	for _, p := range docOptionPages {
+		lng := "de"
+		if p == "README.en.md" || strings.HasPrefix(p, "docs/en/") {
+			lng = "en"
+		}
+		var want, got []string
+		short := map[string]string{}
+		for _, g := range helpGroups {
+			want = append(want, "group "+strings.TrimSuffix(helpText(lng, g.head), ":"))
+			for _, n := range g.names {
+				want = append(want, "-"+n)
+				short[n] = helpText(lng, "cli.short."+optionDoc(n).id)
+			}
+		}
+		docLines(t, p, func(n int, line string) {
+			if m := docGroupRowRE.FindStringSubmatch(line); m != nil {
+				got = append(got, "group "+m[1])
+				return
+			}
+			m := docTableRowRE.FindStringSubmatch(line)
+			if m == nil {
+				return
+			}
+			at := p + ":" + strconv.Itoa(n)
+			names := docCodeFlagRE.FindAllStringSubmatch(m[1], -1)
+			if len(names) != 1 {
+				t.Errorf("%s: %d options in one row, want one as in the help", at, len(names))
+				return
+			}
+			name := names[0][1]
+			got = append(got, "-"+name)
+			cols := strings.Split(line, "|") // "", option, variable, default, purpose, ""
+			if len(cols) != 6 {
+				t.Errorf("%s: %d columns, want 4", at, len(cols)-2)
+				return
+			}
+			if purpose := strings.TrimSpace(strings.ReplaceAll(cols[4], "`", "")); !strings.HasPrefix(purpose, short[name]) {
+				t.Errorf("%s: the purpose of -%s is %q, in the help %q", at, name, purpose, short[name])
+			}
+		})
+		if !slices.Equal(got, want) {
+			t.Errorf("%s: groups and options\n got %v\nwant %v as in the help", p, got, want)
+		}
 	}
 }

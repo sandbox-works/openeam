@@ -34,26 +34,35 @@ Die Daten speichert das Programm in einer Datenbank im Ordner `data` neben der P
 
 | Option | Umgebungsvariable | Vorgabe | Wozu |
 |---|---|---|---|
-| `-addr` | `EA_ADDR` | `127.0.0.1:8080` | Adresse, zum Beispiel `-addr 127.0.0.1:8081`, wenn 8080 schon belegt ist |
-| `-data` | `EA_DATA` | `data/openeam.db` neben dem Programm | andere Datenbankdatei, zum Beispiel eine zweite zum Ausprobieren (siehe unten) |
-| `-tls-cert`, `-tls-key` | `EA_TLS_CERT`, `EA_TLS_KEY` | – | eigenes HTTPS (siehe „Für Kollegen im Netz freigeben“) |
-| `-behind-proxy` | `EA_BEHIND_PROXY` | – | Betrieb hinter einem Webserver (ebenda) |
-| `-backup-keep` | `EA_BACKUP_KEEP` | `14` | wie viele automatische Sicherungen bleiben (1 bis 3650), siehe „Daten sichern und zurückspielen“ |
-| `-log-format` | `EA_LOG_FORMAT` | `text` | Form der Ausgabe im Terminal, `text` oder `json` (siehe „Betriebsausgabe“) |
-| `-multi-tenant` | `EA_MULTI_TENANT` | `false` | Mandantenbetrieb: mehrere getrennte Landschaften in einer Installation (siehe „[Mehrere Mandanten in einer Installation](mandantenbetrieb.md#mehrere-mandanten-in-einer-installation-mandantenbetrieb)“) |
-| `-reset-password <name>` | – | – | Notweg: neues Startpasswort für ein Konto (siehe [Häufige Probleme](fehlersuche.md#häufige-probleme), „Passwort vergessen oder Anmelden gesperrt“) |
-| `-unlock <name>` | – | – | Notweg: Sperren nach Fehlversuchen aufheben (ebenda) |
-| `-backup` | – | – | Auftrag: Sicherung anlegen, auch während das Programm läuft (siehe „Daten sichern und zurückspielen“) |
-| `-restore <Datei>` | – | – | Auftrag: Sicherung prüfen und zurückspielen, nur bei beendetem Programm (ebenda) |
-| `-version` | – | – | Auftrag: Version des Programms und seinen Schemastand ausgeben (siehe unten) |
-| `-health` | – | – | Auftrag: Statusabruf des laufenden Programms (siehe unten) |
-| `-tenant-list` | – | – | Auftrag im Mandantenbetrieb, nur mit `-multi-tenant`: alle Mandanten zeigen (siehe „[Mehrere Mandanten in einer Installation](mandantenbetrieb.md#mehrere-mandanten-in-einer-installation-mandantenbetrieb)“) |
-| `-tenant-create <Name>` | – | – | Auftrag im Mandantenbetrieb, nur mit `-multi-tenant`: einen Mandanten anlegen (ebenda) |
-| `-template <Datei>` | – | – | nur mit `-tenant-create`: der neue Mandant wird eine Kopie dieser Vorlage aus dem Ordner `templates` neben der Datenbank |
-| `-tenant-member <Nummer>` | – | – | Auftrag im Mandantenbetrieb, nur mit `-multi-tenant`: Mitgliedschaft in einem Mandanten setzen, mit `-user` und `-role` (ebenda) |
-| `-user <name>` | – | – | nur mit `-tenant-member`: Benutzername des Kontos |
-| `-role <Rolle>` | – | – | nur mit `-tenant-member`: `reader`, `maintainer`, `architect`, `admin` oder `none` (beendet die Mitgliedschaft) |
-| `-help-all` | – | – | ausführliche Hilfe mit Beispielen und Vorgaben (kurze Hilfe mit `-h`) |
+| **Betrieb** | | | |
+| `-data` | `EA_DATA` | `data/openeam.db` neben dem Programm | Datenbankdatei, Vorgabe data/openeam.db neben dem Programm; eine andere zum Beispiel zum Ausprobieren (siehe unten) |
+| `-addr` | `EA_ADDR` | `127.0.0.1:8080` | Adresse und Port des Servers, zum Beispiel `-addr 127.0.0.1:8081`, wenn 8080 schon belegt ist |
+| `-log-format` | `EA_LOG_FORMAT` | `text` | Betriebsausgabe als text oder json (siehe „Betriebsausgabe“) |
+| `-backup-keep` | `EA_BACKUP_KEEP` | `14` | so viele tägliche Sicherungen bleiben (1 bis 3650), siehe „Daten sichern und zurückspielen“ |
+| **HTTPS und Netz** | | | |
+| `-tls-cert` | `EA_TLS_CERT` | – | HTTPS: Zertifikat (PEM) (siehe „Für Kollegen im Netz freigeben“) |
+| `-tls-key` | `EA_TLS_KEY` | – | HTTPS: privater Schlüssel (PEM) (ebenda) |
+| `-behind-proxy` | `EA_BEHIND_PROXY` | – | hinter einem Webserver: dessen IP-Adressen (ebenda) |
+| **Mandantenbetrieb** | | | |
+| `-multi-tenant` | `EA_MULTI_TENANT` | `false` | Mandantenbetrieb einschalten: mehrere getrennte Landschaften in einer Installation (siehe „[Mehrere Mandanten in einer Installation](mandantenbetrieb.md#mehrere-mandanten-in-einer-installation-mandantenbetrieb)“) |
+| `-tenant-list` | – | – | Mandanten auflisten; Auftrag, nur mit `-multi-tenant` (siehe „[Mehrere Mandanten in einer Installation](mandantenbetrieb.md#mehrere-mandanten-in-einer-installation-mandantenbetrieb)“) |
+| `-tenant-create <Name>` | – | – | Mandanten anlegen, leer oder mit `-template`; Auftrag, nur mit `-multi-tenant` (ebenda) |
+| `-template <Datei>` | – | – | Vorlage für `-tenant-create`: der neue Mandant wird eine Kopie dieser Vorlage aus dem Ordner `templates` neben der Datenbank |
+| `-tenant-member <Nummer>` | – | – | Mitgliedschaft setzen, mit `-user` und `-role`; Auftrag, nur mit `-multi-tenant` (ebenda) |
+| `-user <name>` | – | – | Benutzername für `-tenant-member` (Konto) |
+| `-role <Rolle>` | – | – | reader, maintainer, architect, admin oder none (beendet die Mitgliedschaft); nur mit `-tenant-member` |
+| **Sicherung** | | | |
+| `-backup` | – | – | Sicherung schreiben und beenden; Auftrag, auch während das Programm läuft (siehe „Daten sichern und zurückspielen“) |
+| `-restore <Datei>` | – | – | Sicherung zurückspielen und beenden; Auftrag, prüft sie vorher, nur bei beendetem Programm (ebenda) |
+| **Version und Status** | | | |
+| `-version` | – | – | Version und Schemastand zeigen; Auftrag (siehe unten) |
+| `-health` | – | – | Statusabruf des laufenden Programms; Auftrag (siehe unten) |
+| **Notwege (Programm vorher beenden)** | | | |
+| `-reset-password <name>` | – | – | neues Startpasswort für ein Konto (siehe [Häufige Probleme](fehlersuche.md#häufige-probleme), „Passwort vergessen oder Anmelden gesperrt“) |
+| `-unlock <name>` | – | – | Sperre nach Fehlversuchen aufheben (ebenda) |
+| **Hilfe** | | | |
+| `-h` | – | – | diese kurze Hilfe |
+| `-help-all` | – | – | ausführliche Hilfe mit Beispielen und Vorgaben |
 
 Notwege und Aufträge haben keine Umgebungsvariable, weil sie nur einmal etwas tun sollen; danach beendet sich das Programm. Es geht immer nur ein Auftrag auf einmal, auch `-version` und `-health` zählen dazu: Ein Aufruf mit zweien, etwa `-backup -version`, bricht mit „Start abgebrochen: Nur einen Auftrag auf einmal angeben, nicht -backup, -version zusammen.“ ab und tut nichts. Die Notwege laufen nur bei beendetem Programm; läuft es noch, melden sie „Das Programm läuft schon mit der Datenbank …“ und ändern nichts. Die Aufträge des Mandantenbetriebs (`-tenant-list`, `-tenant-create`, `-tenant-member`) gehen auch, während das Programm läuft; nur wenn eine Datei dafür erst aufgerüstet werden müsste, brechen sie ab ([Mandantenbetrieb](mandantenbetrieb.md#mehrere-mandanten-in-einer-installation-mandantenbetrieb)).
 

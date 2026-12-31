@@ -70,26 +70,35 @@ More, with a short glossary: [Concepts](docs/en/user-guide/concepts.md).
 
 | Option | Environment variable | Default | Purpose |
 |---|---|---|---|
-| `-addr` | `EA_ADDR` | `127.0.0.1:8080` | address |
-| `-data` | `EA_DATA` | `data/openeam.db` next to the program | database file |
-| `-tls-cert`, `-tls-key` | `EA_TLS_CERT`, `EA_TLS_KEY` | – | your own HTTPS |
-| `-behind-proxy` | `EA_BEHIND_PROXY` | – | behind a web server |
-| `-backup-keep` | `EA_BACKUP_KEEP` | `14` | automatic (daily) backups that are kept; the program never deletes backups made by hand or before a migration |
-| `-log-format` | `EA_LOG_FORMAT` | `text` | operations log as `text` or `json` (one line per event with an event name, see ‘Operations log’ under [Sharing with colleagues on the network](docs/en/user-guide/operation.md#sharing-with-colleagues-on-the-network)) |
-| `-multi-tenant` | `EA_MULTI_TENANT` | `false` | multi-tenant mode: several separate landscapes in one installation (see [Multi-tenant mode](docs/en/user-guide/multi-tenant-mode.md#several-tenants-in-one-installation-multi-tenant-mode)) |
-| `-reset-password <name>` | – | – | emergency option: new initial password |
-| `-unlock <name>` | – | – | emergency option: lift locks |
-| `-backup` | – | – | backup to `data/backups/`, also while the program is running |
-| `-restore <file>` | – | – | check and restore a backup, only while the program is stopped; the previous database is kept as `openeam-ersetzt-…` |
-| `-version` | – | – | print version and schema version |
+| **Operation** | | | |
+| `-data` | `EA_DATA` | `data/openeam.db` next to the program | database file, default data/openeam.db next to the program |
+| `-addr` | `EA_ADDR` | `127.0.0.1:8080` | address and port of the server |
+| `-log-format` | `EA_LOG_FORMAT` | `text` | operations log as text or json (one line per event with an event name, see ‘Operations log’ under [Sharing with colleagues on the network](docs/en/user-guide/operation.md#sharing-with-colleagues-on-the-network)) |
+| `-backup-keep` | `EA_BACKUP_KEEP` | `14` | this many daily backups are kept; the program never deletes backups made by hand or before a migration |
+| **HTTPS and network** | | | |
+| `-tls-cert` | `EA_TLS_CERT` | – | HTTPS: certificate (PEM) |
+| `-tls-key` | `EA_TLS_KEY` | – | HTTPS: private key (PEM) |
+| `-behind-proxy` | `EA_BEHIND_PROXY` | – | behind a web server: its IP addresses |
+| **Multi-tenant mode** | | | |
+| `-multi-tenant` | `EA_MULTI_TENANT` | `false` | switch on multi-tenant mode: several separate landscapes in one installation (see [Multi-tenant mode](docs/en/user-guide/multi-tenant-mode.md#several-tenants-in-one-installation-multi-tenant-mode)) |
+| `-tenant-list` | – | – | list the tenants; only with `-multi-tenant` |
+| `-tenant-create <name>` | – | – | create a tenant, empty or with `-template` as a copy of a template; only with `-multi-tenant` |
+| `-template <file>` | – | – | template for `-tenant-create`, from the folder `templates` next to the database |
+| `-tenant-member <number>` | – | – | set a membership, with `-user` and `-role`; only with `-multi-tenant` |
+| `-user <name>` | – | – | user name for `-tenant-member` |
+| `-role <role>` | – | – | reader, maintainer, architect, admin or none; role in the tenant, only with `-tenant-member` |
+| **Backup** | | | |
+| `-backup` | – | – | write a backup and stop; to `data/backups/`, also while the program is running |
+| `-restore <file>` | – | – | restore a backup and stop; checks it first, only while the program is stopped; the previous database is kept as `openeam-ersetzt-…` |
+| **Version and status** | | | |
+| `-version` | – | – | show version and schema version |
 | `-health` | – | – | status check of the running program on its own address, exit code 0 or 1, for the container |
-| `-tenant-list` | – | – | only with `-multi-tenant`: show tenants |
-| `-tenant-create <name>` | – | – | only with `-multi-tenant`: create a tenant, with `-template <file>` as a copy of a template |
-| `-template <file>` | – | – | only with `-tenant-create`: template from the folder `templates` next to the database |
-| `-tenant-member <number>` | – | – | only with `-multi-tenant`: set a membership, with `-user <name>` and `-role <role>` (`reader`, `maintainer`, `architect`, `admin`, `none`) |
-| `-user <name>` | – | – | only with `-tenant-member`: user name |
-| `-role <role>` | – | – | only with `-tenant-member`: role in the tenant |
-| `-help-all` | – | – | detailed help (short with `-h`) |
+| **Emergency access (stop the program first)** | | | |
+| `-reset-password <name>` | – | – | new initial password for an account |
+| `-unlock <name>` | – | – | lift the lock after failed attempts |
+| **Help** | | | |
+| `-h` | – | – | this short help |
+| `-help-all` | – | – | detailed help with examples |
 
 Emergency options and jobs have no environment variable; they do their job and stop the program. The running program holds the lock file `openeam.db.lock` next to the database; a second start on the same database stops. `-version` shows which version you have; what is new in each version is in [docs/versionen.md](docs/versionen.md) (German). More, also about running on the network with HTTPS, behind a web server and in a container: [Operation](docs/en/user-guide/operation.md).
 
@@ -137,6 +146,10 @@ For a version with a number, add `-ldflags "-X main.version=<number>"`; without 
 Anyone passing on the program files or a container image passes on LICENSE, NOTICE and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) with them (section ‘Licence’ below); that file lists all included modules with their licence texts.
 
 Sample data for trying things out (all in `testdata/`): the sample company Nordwind `nordwind-beispieldaten.en.xlsx`, with `nordwind-fachbereiche.en.xlsx` (after the main file), `nordwind-stakeholder.en.xlsx` (after that) and the second source `quelle-monitoring.en.csv`; the same in German without `.en`.
+
+## How it was built
+
+OpenEAM was developed with extensive support from AI tools. Requirements, architecture and decisions remain with the author; the code is checked with automated and manual tests. As with any software, it may contain errors; the warranty disclaimer of the license applies.
 
 ## Licence
 

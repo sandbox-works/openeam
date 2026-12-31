@@ -34,26 +34,35 @@ The program stores the data in a database in the `data` folder next to the progr
 
 | Option | Environment variable | Default | Purpose |
 |---|---|---|---|
-| `-addr` | `EA_ADDR` | `127.0.0.1:8080` | address, for example `-addr 127.0.0.1:8081` if 8080 is already in use |
-| `-data` | `EA_DATA` | `data/openeam.db` next to the program | a different database file, for example a second one for trying things out (see below) |
-| `-tls-cert`, `-tls-key` | `EA_TLS_CERT`, `EA_TLS_KEY` | – | your own HTTPS (see ‘Sharing with colleagues on the network’) |
-| `-behind-proxy` | `EA_BEHIND_PROXY` | – | running behind a web server (same section) |
-| `-backup-keep` | `EA_BACKUP_KEEP` | `14` | how many automatic backups are kept (1 to 3650), see ‘Backing up and restoring data’ |
-| `-log-format` | `EA_LOG_FORMAT` | `text` | form of the terminal output, `text` or `json` (see ‘Operations log’) |
-| `-multi-tenant` | `EA_MULTI_TENANT` | `false` | multi-tenant mode: several separate landscapes in one installation (see ‘[Several tenants in one installation (multi-tenant mode)](multi-tenant-mode.md#several-tenants-in-one-installation-multi-tenant-mode)’) |
-| `-reset-password <name>` | – | – | emergency option: new initial password for an account (see [Common problems](troubleshooting.md#common-problems), ‘Forgotten password or sign-in locked’) |
-| `-unlock <name>` | – | – | emergency option: lift the locks after failed attempts (same section) |
-| `-backup` | – | – | job: create a backup, also while the program is running (see ‘Backing up and restoring data’) |
-| `-restore <file>` | – | – | job: check and restore a backup, only while the program is stopped (same section) |
-| `-version` | – | – | job: print the program version and its schema version (see below) |
-| `-health` | – | – | job: status check of the running program (see below) |
-| `-tenant-list` | – | – | job in multi-tenant mode, only with `-multi-tenant`: show all tenants (see ‘[Several tenants in one installation (multi-tenant mode)](multi-tenant-mode.md#several-tenants-in-one-installation-multi-tenant-mode)’) |
-| `-tenant-create <name>` | – | – | job in multi-tenant mode, only with `-multi-tenant`: create a tenant (same section) |
-| `-template <file>` | – | – | only with `-tenant-create`: the new tenant becomes a copy of this template from the folder `templates` next to the database |
-| `-tenant-member <number>` | – | – | job in multi-tenant mode, only with `-multi-tenant`: set a membership in a tenant, with `-user` and `-role` (same section) |
-| `-user <name>` | – | – | only with `-tenant-member`: user name of the account |
-| `-role <role>` | – | – | only with `-tenant-member`: `reader`, `maintainer`, `architect`, `admin` or `none` (ends the membership) |
-| `-help-all` | – | – | detailed help with examples and defaults (short help with `-h`) |
+| **Operation** | | | |
+| `-data` | `EA_DATA` | `data/openeam.db` next to the program | database file, default data/openeam.db next to the program; a different one for example for trying things out (see below) |
+| `-addr` | `EA_ADDR` | `127.0.0.1:8080` | address and port of the server, for example `-addr 127.0.0.1:8081` if 8080 is already in use |
+| `-log-format` | `EA_LOG_FORMAT` | `text` | operations log as text or json (see ‘Operations log’) |
+| `-backup-keep` | `EA_BACKUP_KEEP` | `14` | this many daily backups are kept (1 to 3650), see ‘Backing up and restoring data’ |
+| **HTTPS and network** | | | |
+| `-tls-cert` | `EA_TLS_CERT` | – | HTTPS: certificate (PEM) (see ‘Sharing with colleagues on the network’) |
+| `-tls-key` | `EA_TLS_KEY` | – | HTTPS: private key (PEM) (same section) |
+| `-behind-proxy` | `EA_BEHIND_PROXY` | – | behind a web server: its IP addresses (same section) |
+| **Multi-tenant mode** | | | |
+| `-multi-tenant` | `EA_MULTI_TENANT` | `false` | switch on multi-tenant mode: several separate landscapes in one installation (see ‘[Several tenants in one installation (multi-tenant mode)](multi-tenant-mode.md#several-tenants-in-one-installation-multi-tenant-mode)’) |
+| `-tenant-list` | – | – | list the tenants; job, only with `-multi-tenant` (see ‘[Several tenants in one installation (multi-tenant mode)](multi-tenant-mode.md#several-tenants-in-one-installation-multi-tenant-mode)’) |
+| `-tenant-create <name>` | – | – | create a tenant, empty or with `-template`; job, only with `-multi-tenant` (same section) |
+| `-template <file>` | – | – | template for `-tenant-create`: the new tenant becomes a copy of this template from the folder `templates` next to the database |
+| `-tenant-member <number>` | – | – | set a membership, with `-user` and `-role`; job, only with `-multi-tenant` (same section) |
+| `-user <name>` | – | – | user name for `-tenant-member` (account) |
+| `-role <role>` | – | – | reader, maintainer, architect, admin or none (ends the membership); only with `-tenant-member` |
+| **Backup** | | | |
+| `-backup` | – | – | write a backup and stop; job, also while the program is running (see ‘Backing up and restoring data’) |
+| `-restore <file>` | – | – | restore a backup and stop; job, checks it first, only while the program is stopped (same section) |
+| **Version and status** | | | |
+| `-version` | – | – | show version and schema version; job (see below) |
+| `-health` | – | – | status check of the running program; job (see below) |
+| **Emergency access (stop the program first)** | | | |
+| `-reset-password <name>` | – | – | new initial password for an account (see [Common problems](troubleshooting.md#common-problems), ‘Forgotten password or sign-in locked’) |
+| `-unlock <name>` | – | – | lift the lock after failed attempts (same section) |
+| **Help** | | | |
+| `-h` | – | – | this short help |
+| `-help-all` | – | – | detailed help with examples and defaults |
 
 Emergency options and jobs have no environment variable, because they should do something only once; afterwards the program exits. Only one job can be given at a time, and `-version` and `-health` count as jobs too: a call with two of them, for example `-backup -version`, stops with ‘Start abgebrochen: Nur einen Auftrag auf einmal angeben, nicht -backup, -version zusammen.’ (‘Start aborted: Give only one job at a time, not -backup, -version together.’) and does nothing. The emergency options run only while the program is stopped; if it is still running, they report ‘Das Programm läuft schon mit der Datenbank …’ (‘The program is already running with the database …’) and change nothing. The jobs of multi-tenant mode (`-tenant-list`, `-tenant-create`, `-tenant-member`) also work while the program is running; only if a file would have to be upgraded first do they stop ([Multi-tenant mode](multi-tenant-mode.md#several-tenants-in-one-installation-multi-tenant-mode)).
 
